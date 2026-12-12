@@ -1,6 +1,7 @@
 /* Theme: Regal Heritage — midnight navy, royal gold, ivory stone.
    Link this after style.css to apply. */
 :root {
+  color-scheme: light; /* regal: always the light ivory look, like the preview */
   --gold-metal:
     radial-gradient(45% 160% at 55% 40%, rgba(255,240,190,.45), transparent 70%),
     repeating-linear-gradient(0deg, rgba(255,250,220,.05) 0 1px, transparent 1px 3px),
