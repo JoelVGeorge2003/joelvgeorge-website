@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Research &middot; Joel V George</title>
+  <meta name="description" content="Reports and articles by Joel V George.">
+  <meta property="og:title" content="Research &middot; Joel V George">
+  <meta property="og:description" content="Reports and articles by Joel V George.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/theme-regal.css">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html">Joel V George</a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav class="nav" id="nav">
+        <a href="index.html">About</a>
+        <a href="robotics-portfolio/">Robotics</a>
+        <a href="leadership.html">Leadership</a>
+        <a href="research.html" aria-current="page">Research</a>
+        <a href="finance.html">Finance</a>
+        <a class="nav-cta" href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <div class="ticker" aria-label="Recent milestones"><div class="ticker-track"><span><b>Award</b>CropMinder: Best Hardware Implementation, Technovate 2025</span><span><b>Now</b>Mechanical Engineering Co-op, Opex Corporation</span><span><b>Now</b>Graduate research volunteer, University of Pennsylvania</span><span><b>Live</b>AgriPulse ag-intelligence dashboard</span><span><b>Press</b>CropMinder featured in Dainik Jagran</span><span aria-hidden="true" style="display:contents"><span><b>Award</b>CropMinder: Best Hardware Implementation, Technovate 2025</span><span><b>Now</b>Mechanical Engineering Co-op, Opex Corporation</span><span><b>Now</b>Graduate research volunteer, University of Pennsylvania</span><span><b>Live</b>AgriPulse ag-intelligence dashboard</span><span><b>Press</b>CropMinder featured in Dainik Jagran</span></span></div></div>
+
+  <main>
+
+    <section class="page-head">
+      <div class="wrap">
+        <p class="label signal">Research</p>
+        <h1>Research &amp; writing</h1>
+        <p class="lead">A peer-reviewed paper, graduate research projects, and long-form write-ups on robotics, AI and the business around them.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="sec-head"><div><p class="label">Peer reviewed</p><h2>Publications</h2></div></div>
+        <ul class="pubs">
+          <li id="iccnt"><div class="venue">IEEE ICCCNT 2025<br>16th edition</div>
+            <div><h3>Design and Development of an Autonomous Unmanned Ground Vehicle (UGV) for Enhanced Agricultural Efficiency</h3>
+            <p>The research behind <a href="robotics-portfolio/#cropminder">CropMinder</a>: fruit detection, camera-based depth estimation and dual-arm inverse kinematics on a low-cost harvesting UGV.</p>
+            <ul style="margin-top:12px">
+              <li><strong>Problem.</strong> Strawberry harvesting is labour-intensive, and existing harvesting robots are too expensive for small farms.</li>
+              <li><strong>Perception.</strong> A YOLOv8n model, trained on manually annotated field images, detects ripe strawberries and classifies leaf diseases in real farm conditions.</li>
+              <li><strong>Localisation without LiDAR.</strong> A calibrated pinhole camera model turns image detections into real-world 3D positions.</li>
+              <li><strong>Manipulation.</strong> A Jacobian-based inverse kinematics controller drives dual 6-DOF arms for controlled picking.</li>
+              <li><strong>Platform.</strong> Raspberry Pi and Arduino with dedicated motor and servo drivers; built for about $2,400, with a 3 h runtime per battery and a 5 kg basket.</li>
+            </ul>
+            <p class="cta" style="margin-top:16px"><a class="btn primary" href="https://drive.google.com/file/d/1O8uqeHC7pc5nuX400gYLEsacb3CYB1Ll/view" target="_blank" rel="noopener">Read the full paper (PDF) &rarr;</a><a class="btn" href="https://drive.google.com/file/d/1E_LNsARm53uvd-2X0cMD1Umv41pVxJwr/view" target="_blank" rel="noopener">Presentation certificate &rarr;</a></p></div></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="research-projects">
+      <div class="wrap">
+        <div class="sec-head"><div><p class="label">Graduate research</p><h2>Research projects</h2></div></div>
+        <ul class="pubs">
+          <li id="jackal-research"><div class="venue">University of Pennsylvania<br>Nov 2026 &ndash; Present</div>
+            <div><h3>Local exploration and pose estimation: finding a car and approaching its rear</h3>
+            <p>A Clearpath Jackal is told a car&rsquo;s colour and type, then searches for it, works out which way it faces and drives to its rear. It searches a grid of 5 m cells in lawnmower order, with A* over a depth obstacle map. YOLO11n (OpenVINO) finds vehicles, a CIELAB colour test and CLIP check the colour and type, and a car-orientation network (CFV) reads the view (front, side, rear) from the image and its mirror. Depth plus odometry fix the car&rsquo;s centre, length and axis, which are drawn in RViz. The robot then checks the rear end from 3 m back, plans round the inflated car box with A*, aligns 1 m behind the bumper and reverses. Runs on ROS 2 Jazzy for Gazebo.</p>
+            <p style="margin-top:12px">In a 2-D simulator with a CFV stub, the rear approach succeeded in 12 of 12 runs at the default 8% orientation error. With 25% wrong orientation answers, the rear check raised success from 8 of 12 to 10 of 12.</p>
+            <p class="cta" style="margin-top:16px"><a class="btn primary" href="https://drive.google.com/file/d/1gRP7G3ovGzVfajEXyhagDl8msgebA0le/view" target="_blank" rel="noopener">Watch the demo &rarr;</a><a class="btn" href="https://github.com/JoelVGeorge2003/MOTION-PLANNING-WITH-LOCAL-EXPLORATION-POSE-ESTIMATION" target="_blank" rel="noopener">Code on GitHub</a></p></div></li>
+          <li id="autonav-research"><div class="venue">Drexel University<br>Mar &ndash; May 2026</div>
+            <div><h3>Elevation-aware D* Lite path planning on a Clearpath Husky</h3>
+            <p>Zhou Robotics Lab, with Dr. Lifeng Zhou. D* Lite planning over a 3D voxel map that fuses point clouds from three perception sources, with GPS and IMU fusion to build a traversability map. ROS 2 on an NVIDIA AGX Orin and an Intel NUC.</p>
+            <p class="cta" style="margin-top:16px"><a class="btn primary" href="https://www.linkedin.com/posts/joel-v-george03_recently-completed-a-task-to-apply-the-d-activity-7478983187675721730-K0y0" target="_blank" rel="noopener">Watch the demo on LinkedIn &rarr;</a></p></div></li>
+          <li id="ct-collimator-research"><div class="venue">Drexel University<br>Sept 2025 &ndash; Jan 2026</div>
+            <div><h3>Electro-mechanical actuation for an adaptive CT scanner collimator</h3>
+            <p>With Dr. Allon Guez. A MATLAB/Simulink model of a multi-leaf dynamic collimator: path planning, DC motor dynamics, closed-loop position control and leaf trajectory tracking, tuned to a 0.2 s response time so the x-ray beam can be shaped to each patient and the dose cut.</p>
+            <p class="cta" style="margin-top:16px"><a class="btn primary" href="robotics-portfolio/#ct-collimator">See the project &rarr;</a><a class="btn" href="https://www.linkedin.com/posts/joel-v-george03_i-have-been-working-under-dr-allon-guez-activity-7478997988372205568-nvp0" target="_blank" rel="noopener">LinkedIn post &rarr;</a></p></div></li>
+          <li id="battery-research"><div class="venue">Independent<br>December 2025</div>
+            <div><h3>Digital twin for ultra-fast charging of a 625 Ah lithium-ion pack</h3>
+            <p>A Simulink twin that reconstructs hidden battery states (SOC, RC voltage, ohmic resistance, overpotential, anode potential), adapts its parameters online, flags faults from residuals and turns anode-potential limits into charging-current bounds to cut lithium-plating risk.</p>
+            <p class="cta" style="margin-top:16px"><a class="btn primary" href="robotics-portfolio/#battery">See the project &rarr;</a><a class="btn" href="https://www.linkedin.com/posts/joel-v-george03_batteryengineer-simualtion-matlab-activity-7478993147382087680-Cz-t" target="_blank" rel="noopener">LinkedIn post &rarr;</a></p></div></li>
+          <li><div class="venue">Drexel University<br>Research</div>
+            <div><h3>Dose-aware RRT* path planning for a UUV in nuclear fuel pools</h3>
+            <p>Inspection paths that avoid radiation and heat, planned on OpenMC dose maps in ROS 2. <a href="robotics-portfolio/#rrt-uuv">See the project &rarr;</a></p></div></li>
+          <li><div class="venue">Independent<br>Research</div>
+            <div><h3>A satellite-based system for solar farm site assessment</h3>
+            <p>A 0&ndash;100 suitability index from open Earth-observation data, tested on ten sites worldwide.</p>
+            <p class="cta" style="margin-top:16px"><a class="btn primary" href="https://drive.google.com/file/d/1HB980wyavEwdrImxf-wGyrHXh7YMH0FG/view" target="_blank" rel="noopener">Give it a read: unpublished manuscript &rarr;</a><a class="btn" href="robotics-portfolio/#solar">See the project &rarr;</a></p></div></li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="sec-head"><div><p class="label">Long-form</p><h2>Reports</h2></div></div>
+        <ul class="pubs">
+          <li id="ppo"><div class="venue">Report &middot; Substack<br>December 2026</div>
+            <div><h3>Frontier PPO Models: Humanoid Robotics Research and VC Funding Growth (2017&ndash;2026)</h3>
+            <p>An inventory of 36 PPO-family methods, selected robotics releases and 14 related papers from 2017 to 2026, set against humanoid venture funding and shipment data. It looks at what actually separates variants like GRPO, DAPO, GSPO and CISPO, why legged-robot research ran ahead of the funding surge, and what the money behind Figure, AGIBOT, Apptronik and 1X was raised to build.</p>
+            <p style="margin-top:12px"><a href="https://joelvgeorge.substack.com/p/frontier-ppo-models-humanoid-robotics" target="_blank" rel="noopener"><strong>Read on Substack &rarr;</strong></a></p></div></li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="sec-head" id="article"><div><p class="label">Essay</p><h2>Article</h2></div></div>
+        <a class="feature text-only" href="https://www.linkedin.com/pulse/revolutionizing-plantation-automation-enhancing-terrains-george-jlauc/" target="_blank" rel="noopener">
+          <div><p class="label signal">Article</p><h3 style="font-size:clamp(26px,3vw,40px)">Revolutionizing Plantation Automation: Enhancing Efficiency in Challenging Terrains</h3><p style="margin:16px 0 0;font-weight:600">Read the article on LinkedIn &rarr;</p></div>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="wrap">
+      <p class="label">Building something hard? Let&rsquo;s talk.</p>
+      <p class="mega" style="margin:0"><a href="mailto:jokadammanitta@gmail.com">jokadammanitta@gmail.com</a></p>
+      <div class="footer-grid">
+        <nav class="socials" aria-label="Profiles">
+        <a href="https://www.linkedin.com/in/joel-v-george03/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/JoelVGeorge2003" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.kaggle.com/joelvgeorge" target="_blank" rel="noopener">Kaggle</a>
+        <a href="https://app.joinhandshake.com/profiles/joelvgeorge" target="_blank" rel="noopener">Handshake</a>
+        <a href="https://joelvgeorge.substack.com/" target="_blank" rel="noopener">Substack</a>
+        <a href="https://www.instagram.com/joelvgeorge_/" target="_blank" rel="noopener">Instagram</a>
+        </nav>
+        <p class="copyright">&copy; <span data-year></span> Joel V George &middot; Philadelphia, PA</p>
+      </div>
+    </div>
+  </footer>
+  <script src="assets/site.js"></script>
+</body>
+</html>

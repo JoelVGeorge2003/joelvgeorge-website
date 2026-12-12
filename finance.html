@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Finance portfolio &middot; Joel V George</title>
+  <meta name="description" content="Quantitative finance projects by Joel V George: factor investing with ML and Monte Carlo risk modelling.">
+  <meta property="og:title" content="Finance portfolio &middot; Joel V George">
+  <meta property="og:description" content="Quantitative finance projects by Joel V George: factor investing with ML and Monte Carlo risk modelling.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/theme-regal.css">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html">Joel V George</a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav class="nav" id="nav">
+        <a href="index.html">About</a>
+        <a href="robotics-portfolio/">Robotics</a>
+        <a href="leadership.html">Leadership</a>
+        <a href="research.html">Research</a>
+        <a href="finance.html" aria-current="page">Finance</a>
+        <a class="nav-cta" href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <div class="ticker" aria-label="Recent milestones"><div class="ticker-track"><span><b>Award</b>CropMinder: Best Hardware Implementation, Technovate 2025</span><span><b>Now</b>Mechanical Engineering Co-op, Opex Corporation</span><span><b>Now</b>Graduate research volunteer, University of Pennsylvania</span><span><b>Live</b>AgriPulse ag-intelligence dashboard</span><span><b>Press</b>CropMinder featured in Dainik Jagran</span><span aria-hidden="true" style="display:contents"><span><b>Award</b>CropMinder: Best Hardware Implementation, Technovate 2025</span><span><b>Now</b>Mechanical Engineering Co-op, Opex Corporation</span><span><b>Now</b>Graduate research volunteer, University of Pennsylvania</span><span><b>Live</b>AgriPulse ag-intelligence dashboard</span><span><b>Press</b>CropMinder featured in Dainik Jagran</span></span></div></div>
+
+  <main>
+
+    <section class="page-head">
+      <div class="wrap">
+        <p class="label signal">Finance portfolio</p>
+        <h1>Quant methods, engineer&rsquo;s mindset</h1>
+        <p class="lead">A graduate robotics engineer with business training and work across autonomous systems, industrial automation and deep-tech R&amp;D. Six years of self-directed experience in capital and derivatives markets, applying quant-based ML methods.</p>
+        <div class="skills" style="margin-top:40px">
+          <div><h3>Tools</h3><ul><li>Python, C++, SQL</li><li>pandas, NumPy</li><li>PyTorch, TensorFlow</li><li>MATLAB, Excel, PowerPoint</li></ul></div>
+          <div><h3>Sector focus</h3><ul><li>Robotics &amp; automation</li><li>AI infrastructure</li><li>Agritech</li><li>Advanced manufacturing</li></ul></div>
+          <div><h3>Education</h3><ul><li>MS Robotics &amp; Autonomy, Drexel</li><li>BBA, Amity University</li><li>Financial Markets, Yale (Coursera) &middot; <a href="https://coursera.org/verify/RTPDTR3IZ0MD" target="_blank" rel="noopener">certificate</a></li><li>B.Tech Robotics, Amity University</li></ul></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="project" id="factor">
+      <div class="wrap">
+        <p class="label signal">Quant &middot; Machine learning</p>
+        <div class="project-head"><h2>Dynamic factor portfolio adjustment with ridge regression</h2></div>
+        <div class="case">
+          <div class="prose"><p>A machine-learning portfolio framework that studies how investment factors behave as market conditions change.</p>
+<ul>
+<li>Computes momentum, short-term reversal and low-volatility signals from historical prices.</li>
+<li>Measures how well each factor predicted future returns, then uses <strong>ridge regression</strong> to estimate which factors are likely to do better next month.</li>
+<li>Turns those predictions into time-varying factor weights, ranks stocks on the blended score, and builds a portfolio from the top names.</li>
+<li>Evaluates returns, transaction costs, turnover, Sharpe and Sortino ratios, drawdown and out-of-sample prediction accuracy.</li>
+</ul></div>
+          <aside class="facts"><dl><dt>Methods</dt><dd>Factor investing, ridge regression, backtesting</dd><dt>Metrics</dt><dd>Sharpe, Sortino, drawdown, turnover</dd></dl><div class="links"><a href="https://github.com/JoelVGeorge2003/ML-for-Dynamic-Factor-Portfolio" target="_blank" rel="noopener">Code on GitHub &rarr;</a></div></aside>
+        </div>
+        <div class="gallery charts" style="grid-template-columns:minmax(0,1fr)"><figure><img src="assets/img/factor-2.png" alt="Pipeline diagram: measure factors, forecast factor performance with walk-forward ridge regression, then construct and test the portfolio" loading="lazy"><figcaption>The pipeline: measure factor signals, forecast next-month factor performance with walk-forward ridge regression, then build and test the portfolio</figcaption></figure><figure><img src="assets/img/factor-1.png" alt="Stacked area chart of walk-forward ridge factor weights for momentum, reversal and low volatility from 2013 to 2026" loading="lazy"><figcaption>Walk-forward ridge factor weights for momentum, short-term reversal and low volatility, 2013&ndash;2026</figcaption></figure></div>
+      </div>
+    </section>
+    <section class="project" id="montecarlo">
+      <div class="wrap">
+        <p class="label signal">Quant &middot; Risk modelling</p>
+        <div class="project-head"><h2>Monte Carlo portfolio simulation for U.S. small-cap stocks</h2></div>
+        <div class="case">
+          <div class="prose"><p>Models the possible one-year performance of a $100,000 equal-weight portfolio of five U.S. small-cap stocks.</p>
+<ul>
+<li>Cleans and validates three years of Yahoo Finance prices, then computes log returns, covariance, correlation and annualised volatility.</li>
+<li>Runs <strong>10,000 correlated simulations</strong> over 252 trading days from a multivariate normal distribution.</li>
+<li>Reports terminal outcomes, probability of loss, Value at Risk and Conditional Value at Risk.</li>
+</ul>
+<h3>Results</h3>
+<div class="kpis">
+<div><b>$142,045</b><span>expected value after one year</span></div>
+<div><b>20.0%</b><span>probability of loss</span></div>
+<div><b>$23,466</b><span>95% VaR</span></div>
+<div><b>$32,736</b><span>95% CVaR</span></div>
+</div>
+<table class="results">
+<caption>One-year outcome of a $100,000 portfolio, 10,000 simulations</caption>
+<tbody>
+<tr><th scope="row">Expected terminal value</th><td>$142,044.63</td></tr>
+<tr><th scope="row">Median terminal value</th><td>$132,174.56</td></tr>
+<tr><th scope="row">5th percentile</th><td>$76,533.71</td></tr>
+<tr><th scope="row">95th percentile</th><td>$236,355.60</td></tr>
+<tr><th scope="row">Probability of loss</th><td>20.01%</td></tr>
+<tr><th scope="row">95% Value at Risk</th><td>$23,466.29</td></tr>
+<tr><th scope="row">95% Conditional VaR</th><td>$32,736.00</td></tr>
+</tbody>
+</table>
+<p class="muted" style="font-size:14px">Inputs: GRC, LINC, MITK, SHLS and UCTT at 20% each; 751 common trading days of history (Aug 21, 2023 to Aug 19, 2026); 252-day horizon.</p></div>
+          <aside class="facts"><dl><dt>Portfolio</dt><dd>$100k, 5 small caps, equal weight</dd><dt>Stocks</dt><dd>GRC, LINC, MITK, SHLS, UCTT</dd><dt>History</dt><dd>751 trading days, 2023&ndash;2026</dd><dt>Simulation</dt><dd>10,000 paths &times; 252 days</dd><dt>Risk</dt><dd>VaR, CVaR, probability of loss</dd></dl><div class="links"><a href="https://github.com/JoelVGeorge2003/Monte-Carlo-for-Quant-Finance-Projection" target="_blank" rel="noopener">Code on GitHub &rarr;</a></div></aside>
+        </div>
+        <div class="gallery wide charts"><figure><img src="assets/img/mc-1.jpg" alt="10,000 simulated Monte Carlo portfolio paths over 252 trading days" loading="lazy"><figcaption>10,000 correlated portfolio paths over one trading year</figcaption></figure><figure><img src="assets/img/mc-2.png" alt="Histogram of one-year simulated portfolio values with starting value, 5th percentile and median marked" loading="lazy"><figcaption>Distribution of one-year portfolio values, with the starting value, 5th percentile and median</figcaption></figure></div>
+      </div>
+    </section>
+    <section>
+      <div class="wrap">
+        <p class="label signal">Video</p>
+        <h2>Personal finance explainers</h2><p></p>
+        <p class="lead" style="margin:16px 0 32px">Short videos from my channel, <a href="https://www.youtube.com/@analyzethis_finance" target="_blank" rel="noopener">analyzethis_finance</a>, breaking down everyday investing questions.</p>
+        <div class="videos"><a class="video" href="https://www.youtube.com/watch?v=l0mV42rXJbo" data-yt="l0mV42rXJbo" target="_blank" rel="noopener"><span class="video-frame"><img src="https://i.ytimg.com/vi/l0mV42rXJbo/hqdefault.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></span><span class="video-title">Solving the great investment-return mystery: CAGR vs XIRR</span></a><a class="video" href="https://www.youtube.com/watch?v=hvc2PN-FlXE" data-yt="hvc2PN-FlXE" target="_blank" rel="noopener"><span class="video-frame"><img src="https://i.ytimg.com/vi/hvc2PN-FlXE/hqdefault.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></span><span class="video-title">What kind of investor or trader are you?</span></a><a class="video" href="https://www.youtube.com/watch?v=tgxdBD3g4vM" data-yt="tgxdBD3g4vM" target="_blank" rel="noopener"><span class="video-frame"><img src="https://i.ytimg.com/vi/tgxdBD3g4vM/hqdefault.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></span><span class="video-title">Tax-saving funds, explained</span></a></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="wrap">
+      <p class="label">Building something hard? Let&rsquo;s talk.</p>
+      <p class="mega" style="margin:0"><a href="mailto:jokadammanitta@gmail.com">jokadammanitta@gmail.com</a></p>
+      <div class="footer-grid">
+        <nav class="socials" aria-label="Profiles">
+        <a href="https://www.linkedin.com/in/joel-v-george03/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/JoelVGeorge2003" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.kaggle.com/joelvgeorge" target="_blank" rel="noopener">Kaggle</a>
+        <a href="https://app.joinhandshake.com/profiles/joelvgeorge" target="_blank" rel="noopener">Handshake</a>
+        <a href="https://joelvgeorge.substack.com/" target="_blank" rel="noopener">Substack</a>
+        <a href="https://www.instagram.com/joelvgeorge_/" target="_blank" rel="noopener">Instagram</a>
+        </nav>
+        <p class="copyright">&copy; <span data-year></span> Joel V George &middot; Philadelphia, PA</p>
+      </div>
+    </div>
+  </footer>
+  <script src="assets/site.js"></script>
+</body>
+</html>

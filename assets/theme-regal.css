@@ -1,0 +1,42 @@
+/* Theme: Regal Heritage — midnight navy, royal gold, ivory stone.
+   Link this after style.css to apply. */
+:root {
+  --gold-metal:
+    radial-gradient(45% 160% at 55% 40%, rgba(255,240,190,.45), transparent 70%),
+    repeating-linear-gradient(0deg, rgba(255,250,220,.05) 0 1px, transparent 1px 3px),
+    linear-gradient(100deg, #7a5b1f 0%, #a8822f 28%, #d2ad5c 52%, #a8822f 76%, #74561c 100%);
+  --bronze: var(--gold-metal);
+  --walnut: radial-gradient(60% 120% at 80% 0%, rgba(60,90,150,.25), transparent 70%), linear-gradient(180deg, #16244a, #0f1a36);
+  --blue: #14223f; --blue-deep: #0d1730; --ivory: #efe4d0;
+  --bg: light-dark(#fbf8f2, #0c1428);
+  --bg-2: light-dark(#efe6d6, #142040);
+  --ink: light-dark(#14223f, #efe4d0);
+  --ink-soft: light-dark(#3c4763, #c9c0b0);
+  --muted: light-dark(#7a7566, #8f96a8);
+  --rule: light-dark(#14223f, #c9a75a);
+  --hair: light-dark(#e3d7c2, #22304f);
+  --forest: light-dark(#14223f, #c9a75a);
+  --signal: light-dark(#8a6a24, #d4b062);
+  --hover: light-dark(#8a6a24, #e6c77e);
+}
+.btn.primary { color: #fbf8f2; }
+.btn:hover { background: #b8913a; border-color: #b8913a; color: #14223f; }
+.filters button[aria-pressed="true"] { color: #fbf8f2; }
+.tile:hover { background: #14223f; color: #efe4d0; }
+.tile:hover .tile-area, .tile:hover p { color: #b9b4a6; }
+.tile:hover .tag { color: #d4b062; }
+.status { background: none; border: 1px solid var(--signal); color: var(--signal); }
+.callout { border-left-color: #b8913a; background: color-mix(in srgb, #b8913a 9%, transparent); }
+.ticker { background-color: #a8822f; color: #14223f; border-bottom-color: #74561c; }
+.ticker span { border-right-color: rgba(20,34,63,.2); }
+.ticker b { color: #14223f; }
+.site-footer { background: radial-gradient(60% 120% at 90% 0%, rgba(184,145,58,.18), transparent 70%), linear-gradient(180deg, #16244a, #0d1730); background-color: #14223f; color: #efe4d0; border-top: 3px solid #b8913a; }
+.site-footer .label, .copyright { color: #c9a75a; }
+.site-footer a:hover { color: #d4b062; }
+.walnut { background-color: #14223f; }
+.walnut .label { color: #d4b062; }
+.walnut .focus { border-top-color: rgba(212,176,98,.4); }
+.walnut .focus li { border-bottom-color: rgba(212,176,98,.4); }
+.walnut .focus button span { color: #a9a99f; }
+.walnut .focus button:hover, .walnut .focus button:focus-visible, .walnut .focus button:hover span { color: #d4b062; }
+.play { background: #14223f; box-shadow: 0 0 0 2px #b8913a, 0 6px 20px rgba(0,0,0,.25); }

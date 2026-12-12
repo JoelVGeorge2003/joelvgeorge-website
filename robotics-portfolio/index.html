@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Robotics portfolio &middot; Joel V George</title>
+  <meta name="description" content="Robotics projects by Joel V George: autonomous harvesting, motion planning, remote sensing, controls and mechanical design.">
+  <meta property="og:title" content="Robotics portfolio &middot; Joel V George">
+  <meta property="og:description" content="Robotics projects by Joel V George: autonomous harvesting, motion planning, remote sensing, controls and mechanical design.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/theme-regal.css">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../index.html">Joel V George</a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav class="nav" id="nav">
+        <a href="../index.html">About</a>
+        <a href="./" aria-current="page">Robotics</a>
+        <a href="../leadership.html">Leadership</a>
+        <a href="../research.html">Research</a>
+        <a href="../finance.html">Finance</a>
+        <a class="nav-cta" href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <div class="ticker" aria-label="Recent milestones"><div class="ticker-track"><span><b>Award</b>CropMinder: Best Hardware Implementation, Technovate 2025</span><span><b>Now</b>Mechanical Engineering Co-op, Opex Corporation</span><span><b>Now</b>Graduate research volunteer, University of Pennsylvania</span><span><b>Live</b>AgriPulse ag-intelligence dashboard</span><span><b>Press</b>CropMinder featured in Dainik Jagran</span><span aria-hidden="true" style="display:contents"><span><b>Award</b>CropMinder: Best Hardware Implementation, Technovate 2025</span><span><b>Now</b>Mechanical Engineering Co-op, Opex Corporation</span><span><b>Now</b>Graduate research volunteer, University of Pennsylvania</span><span><b>Live</b>AgriPulse ag-intelligence dashboard</span><span><b>Press</b>CropMinder featured in Dainik Jagran</span></span></div></div>
+
+  <main>
+
+    <section class="page-head">
+      <div class="wrap">
+        <p class="label signal">Robotics portfolio</p>
+        <h1>Robots, end to end.</h1>
+        <p class="lead">From perception and planning to CAD, electronics and field testing. Pick a project, or filter by discipline. Each case study covers what it does, how it works and what it took to build.</p>
+        <div class="bento">
+          <a class="b-main" href="#cropminder"><img src="../assets/img/cm-6.jpg" alt="CropMinder Mark II harvesting robot" loading="eager"><span class="b-cap"><span class="b-tag">Award winner &middot; Agritech</span><strong>CropMinder Mark II</strong><span class="b-sub">Autonomous strawberry harvester with YOLOv8 vision and dual 6-DOF arms</span></span></a>
+          <a href="#agv"><img src="../assets/img/agv-2.jpg" alt="Omni-directional AGV render" loading="eager"><span class="b-cap"><span class="b-tag">Mechanical design</span><strong>Omni-directional AGV</strong></span></a>
+          <a href="#zaffra"><img src="../assets/img/zaffra-1.jpg" alt="ZAFFRA saffron harvester CAD" loading="eager"><span class="b-cap"><span class="b-tag">Agritech</span><strong>ZAFFRA saffron harvester</strong></span></a>
+          <a href="#rrt-uuv"><img src="../assets/img/uuv-2.jpg" alt="RRT* paths through a nuclear fuel pool" loading="eager"><span class="b-cap"><span class="b-tag">Research &middot; Planning</span><strong>Dose-aware RRT* for a UUV</strong></span></a>
+          <a href="#ct-collimator"><img src="../assets/img/ct-gantry.jpg" alt="Adaptive CT collimator gantry model" loading="eager"><span class="b-cap"><span class="b-tag">Medical robotics</span><strong>Adaptive CT collimator</strong></span></a>
+        </div>
+        <div class="hl-stats">
+          <div><strong>12</strong><span>robotics projects, idea to prototype</span></div>
+          <div><strong>1</strong><span>award, Best Hardware at Technovate 2025</span></div>
+          <div><strong>4</strong><span>media features for CropMinder</span></div>
+          <div><strong>1</strong><span>peer-reviewed paper, ICCCNT 2025</span></div>
+        </div>
+
+      </div>
+    </section>
+    <section id="work" style="padding-top:0;border-top:0">
+      <div class="wrap"><div class="filters" role="group" aria-label="Filter projects"><button type="button" data-f="all">All</button><button type="button" data-f="perception">Perception &amp; CV</button><button type="button" data-f="planning">Motion planning</button><button type="button" data-f="mechanical">Mechanical design</button><button type="button" data-f="embedded">Embedded &amp; electronics</button><button type="button" data-f="ml">Machine learning</button><button type="button" data-f="agritech">Agritech</button><button type="button" data-f="energy">Energy</button></div><p class="count"></p><div class="grid"><a class="tile has-img" href="#cropminder" data-area="perception mechanical embedded ml agritech"><span class="tile-media"><img src="../assets/img/cm-6.jpg" alt="" loading="lazy"></span><span class="tile-area">Agritech &middot; Robotics</span><span class="tag">Award winner</span><h3>CropMinder Mark II</h3><p>Autonomous strawberry-harvesting UGV with YOLOv8 vision and dual 6-DOF arms.</p><span class="arrow">Read the case study &rarr;</span></a><a class="tile has-img" href="#rrt-uuv" data-area="planning energy"><span class="tile-media"><img src="../assets/img/uuv-2.jpg" alt="" loading="lazy"></span><span class="tile-area">Motion planning</span><span class="tag">Research</span><h3>Dose-aware RRT*</h3><p>Underwater inspection paths that avoid radiation and heat in nuclear fuel pools.</p><span class="arrow">Read the case study &rarr;</span></a><a class="tile has-img" href="#solar" data-area="ml energy"><span class="tile-media"><img src="../assets/img/solar-bhadla.jpg" alt="" loading="lazy"></span><span class="tile-area">Remote sensing</span><span class="tag">Research</span><h3>Solar Site Index</h3><p>Satellite data turned into a 0&ndash;100 suitability score for solar farms.</p><span class="arrow">Read the case study &rarr;</span></a><a class="tile has-img" href="#agripulse" data-area="ml agritech"><span class="tile-media"><img src="../assets/img/agripulse-map.jpg" alt="" loading="lazy"></span><span class="tile-area">Full-stack AI</span><span class="tag">Live</span><h3>AgriPulse</h3><p>U.S. ag-intelligence platform with an AI Farmer Copilot.</p><span class="arrow">Read the case study &rarr;</span></a><a class="tile has-img" href="#ct-collimator" data-area="mechanical planning embedded"><span class="tile-media"><img src="../assets/img/ct-gantry.jpg" alt="" loading="lazy"></span><span class="tile-area">Medical robotics</span><span class="tag">Research</span><h3>Adaptive CT Collimator</h3><p>Multi-leaf collimator actuation and control to cut CT radiation dose.</p><span class="arrow">Read the case study &rarr;</span></a><a class="tile has-img" href="#battery" data-area="embedded energy"><span class="tile-media"><img src="../assets/img/battery-simulink.jpg" alt="" loading="lazy"></span><span class="tile-area">Controls</span><span class="tag">Simulation</span><h3>Battery Digital Twin</h3><p>Ultra-fast charging of a 625 Ah Li-ion pack with anode-potential limits.</p><span class="arrow">Read the case study &rarr;</span></a><a class="tile has-img" href="#agv" data-area="mechanical planning"><span class="tile-media"><img src="../assets/img/agv-2.jpg" alt="" loading="lazy"></span><span class="tile-area">Logistics</span><span class="tag">Concept</span><h3>Omni-directional AGV</h3><p>Mecanum-wheel warehouse AGV with air suspension and dual LiDAR.</p><span class="arrow">Read the case study &rarr;</span></a><a class="tile has-img" href="#zaffra" data-area="perception mechanical agritech"><span class="tile-media"><img src="../assets/img/zaffra-1.jpg" alt="" loading="lazy"></span><span class="tile-area">Agritech &middot; Robotics</span><span class="tag">Concept</span><h3>ZAFFRA</h3><p>Four-arm saffron harvester with multi-model vision on Jetson Orin.</p><span class="arrow">Read the case study &rarr;</span></a><a class="tile has-img" href="#drones" data-area="perception embedded"><span class="tile-media"><img src="../assets/img/drone-4.jpg" alt="" loading="lazy"></span><span class="tile-area">Aerial robotics</span><span class="tag">Built</span><h3>Surveillance Hexacopter</h3><p>Day/night hexacopter with on-board face detection, plus an FPV build.</p><span class="arrow">Read the case study &rarr;</span></a><a class="tile has-img" href="#vest" data-area="embedded mechanical"><span class="tile-media"><img src="../assets/img/vest-cad.jpg" alt="" loading="lazy"></span><span class="tile-area">Defence tech</span><span class="tag">Research</span><h3>Smart Armour Vest</h3><p>Impact and vital-sign sensing on STM32 for casualty assessment.</p><span class="arrow">Read the case study &rarr;</span></a><a class="tile has-img" href="#track" data-area="mechanical"><span class="tile-media"><img src="../assets/img/track-2.jpg" alt="" loading="lazy"></span><span class="tile-area">Mobility</span><span class="tag">Virtual prototype</span><h3>Belt-driven Track System</h3><p>Suspension-integrated tracks with triple coil-spring bogies for UGVs.</p><span class="arrow">Read the case study &rarr;</span></a><a class="tile has-img" href="#hydroponics" data-area="embedded agritech"><span class="tile-media"><img src="../assets/img/hydro-concept.jpg" alt="" loading="lazy"></span><span class="tile-area">Urban farming</span><span class="tag">Concept</span><h3>HYDROPOD</h3><p>Closed-loop STM32 hydroponics for apartments and restaurants.</p><span class="arrow">Read the case study &rarr;</span></a></div></div>
+    </section>
+
+    <section class="project" id="cropminder">
+      <div class="wrap">
+        <p class="label signal">Agritech &middot; Autonomous harvesting</p>
+        <div class="project-head"><h2>CropMinder Mark II</h2><span class="status">Award winner</span></div>
+        <div class="case">
+          <div class="prose"><p>A compact autonomous unmanned ground vehicle that brings fruit detection, depth estimation, inverse kinematics and actuation together into one deployable strawberry-harvesting system. The goal throughout was affordable automation for small farms.</p>
+<ul>
+<li><strong>Perception.</strong> A YOLOv8n model, trained on field images we annotated by hand, detects ripe strawberries and classifies leaf diseases, enabling selective harvesting and basic crop-health monitoring in real farm conditions.</li>
+<li><strong>Localization without LiDAR.</strong> A calibrated pinhole camera model converts detections from image coordinates into real-world 3D positions.</li>
+<li><strong>Manipulation.</strong> A Jacobian-based inverse kinematics controller computes joint angles for dual 6-DOF arms, turning spatial targets into servo-level motion for controlled picking.</li>
+<li><strong>Architecture.</strong> Raspberry Pi and Arduino with dedicated motor drivers and servo controllers: a scalable, cost-effective stack for small-scale strawberry farms.</li>
+</ul>
+<div class="callout award-callout"><img src="../assets/img/technovate-award.jpg" alt="The CropMinder team receiving the Best Hardware Implementation trophy at Technovate 2025" loading="lazy"><div>Recognised as <strong>Best Hardware Implementation</strong> at Technovate 2025, Amity University. <a href="https://www.linkedin.com/posts/joel-v-george03_activity-7334281900712222722-DYgp" target="_blank" rel="noopener">See the showcase &rarr;</a></div></div>
+<p><strong>In the press:</strong> Dainik Jagran and Prerna Samvad. <a href="#cropminder-media">See coverage</a></p></div>
+          <aside class="facts"><dl><dt>Built</dt><dd>Jun 2024 &ndash; May 2025</dd><dt>Development cost</dt><dd>$2,400</dd><dt>Dimensions</dt><dd>950 &times; 350 &times; 500 mm<br><span class='muted'>600 &times; 800 mm at full stretch</span></dd><dt>Weight</dt><dd>30 kg (5 kg battery)</dd><dt>Top speed</dt><dd>10 km/h</dd><dt>Runtime</dt><dd>3 h per battery, 3 h 20 min with regen; 10 h with 3 swaps</dd><dt>Basket load</dt><dd>5 kg</dd></dl><div class="links"><a href="https://drive.google.com/file/d/1O8uqeHC7pc5nuX400gYLEsacb3CYB1Ll/view" target="_blank" rel="noopener">Full paper (PDF), IEEE ICCCNT 2025 &rarr;</a><a href="../research.html#iccnt">About the paper &rarr;</a><a href="https://drive.google.com/file/d/1E_LNsARm53uvd-2X0cMD1Umv41pVxJwr/view" target="_blank" rel="noopener">Paper certificate &rarr;</a></div></aside>
+        </div>
+        <div class="solo" style="max-width:760px;margin-top:40px"><div class="videos"><a class="video" href="https://www.youtube.com/watch?v=pv1qwGyu6jI" data-yt="pv1qwGyu6jI" target="_blank" rel="noopener"><span class="video-frame"><img src="https://i.ytimg.com/vi/pv1qwGyu6jI/hqdefault.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></span><span class="video-title">CropMinder in action</span></a></div></div><div class="feature-wrap"><figure class="hero-fig"><img src="../assets/img/cm-6.jpg" alt="CropMinder Mark II prototype" loading="lazy"><figcaption>CropMinder Mark II, the built prototype</figcaption></figure><div class="side gallery"><figure class="fit"><img src="../assets/img/cm-drawing.jpg" alt="CropMinder Mark II engineering drawing" loading="lazy"><figcaption>Engineering drawing of CropMinder Mark II</figcaption></figure><figure><img src="../assets/img/cm-3.jpg" alt="CropMinder Mark II renders" loading="lazy"><figcaption>Mark II renders with dual 6-DOF arms</figcaption></figure></div></div><div class="gallery three"><figure><img src="../assets/img/cm-7.jpg" alt="The CropMinder team with CropMinder Mark I" loading="lazy"><figcaption>The team with CropMinder Mark I</figcaption></figure><figure><img src="../assets/img/cm-build.jpg" alt="CropMinder Mark II electronics and frame during the build" loading="lazy"><figcaption>Mark II electronics and frame during the build</figcaption></figure><figure class="fit"><img src="../assets/img/cm-battery.jpg" alt="Lithium-ion cells for the CropMinder battery pack on a scale" loading="lazy"><figcaption>Building the battery pack: Li-ion cells weighed before assembly</figcaption></figure></div><div class="gallery pair" style="margin-top:2px"><figure><img src="../assets/img/cm-present-1.jpg" alt="Joel presenting CropMinder to judges at Technovate 2025" loading="lazy"><figcaption>Presenting CropMinder to the judges at Technovate 2025</figcaption></figure><figure class="fit"><img src="../assets/img/cm-present-2.jpg" alt="Joel demonstrating CropMinder Mark II at Technovate 2025" loading="lazy"><figcaption>Live demo of Mark II at the Technovate 2025 showcase</figcaption></figure></div><p class="label spec-label">Specs &middot; perception, vision and control</p><div class="gallery specs"><figure><img src="../assets/img/cm-field.jpg" alt="Strawberry field where training images were collected" loading="lazy"><figcaption>Strawberry field where training images were collected and manually annotated</figcaption></figure><figure><img src="../assets/img/cm-4.jpg" alt="Strawberry detection with distance estimates in the field" loading="lazy"><figcaption>YOLOv8n detection with per-fruit distance in the field</figcaption></figure><figure><img src="../assets/img/cm-1.jpg" alt="Strawberry detection with distance labels" loading="lazy"><figcaption>Detection and depth: distance to each ripe strawberry</figcaption></figure><figure><img src="../assets/img/cm-2.jpg" alt="Leaf disease detection" loading="lazy"><figcaption>Leaf-disease detection</figcaption></figure><figure><img src="../assets/img/cm-5.jpg" alt="6-DOF robotic arm inverse kinematics visualizer" loading="lazy"><figcaption>Inverse-kinematics visualizer for the 6-DOF arm</figcaption></figure></div>
+<div class="media" id="cropminder-media">
+  <p class="label">Media coverage</p>
+  <div class="press"><figure class="press-card"><img src="../assets/img/press-jagran-print.jpg" alt="Dainik Jagran print edition clipping about the Crop Minder robot" loading="lazy"><figcaption><span class="cat">Dainik Jagran &middot; print</span><a href="https://www.jagran.com/uttar-pradesh/noida-ncr-crop-minder-robot-noida-students-build-farm-robot-for-farmers-23952485.html" target="_blank" rel="noopener"><span class="t">Robots will do the work of farm labourers, plucking fruits and vegetables</span></a></figcaption></figure><figure class="press-card"><img src="../assets/img/cm-8.jpg" alt="Dainik Jagran online article about the Crop Minder robot" loading="lazy"><figcaption><span class="cat">Dainik Jagran &middot; online</span><a href="https://www.jagran.com/uttar-pradesh/noida-ncr-crop-minder-robot-noida-students-build-farm-robot-for-farmers-23952485.html" target="_blank" rel="noopener"><span class="t">Crop Minder Robot: robots will now replace farm labourers, plucking fruits and vegetables</span></a></figcaption></figure><figure class="press-card"><img src="../assets/img/press-prerna.jpg" alt="Prerna Samvad article about the Crop Minder robot" loading="lazy"><figcaption><span class="cat">Prerna Samvad &middot; 2 June 2025</span><a href="https://prernasamvad.in/story/Crop-Minder-robot-will-harvest-crops" target="_blank" rel="noopener"><span class="t">&lsquo;Crop Minder&rsquo; robot will harvest crops</span></a></figcaption></figure><figure class="press-card"><img src="../assets/img/technovate-2025.jpg" alt="Technovate 2025 at Amity University, with CropMinder on show" loading="lazy"><figcaption><span class="cat">Amity University &middot; LinkedIn</span><a href="https://www.linkedin.com/posts/joel-v-george03_activity-7334281900712222722-DYgp" target="_blank" rel="noopener"><span class="t">Technovate 2025: CropMinder at the showcase where it won Best Hardware Implementation</span></a></figcaption></figure></div>
+</div>
+      </div>
+    </section>
+        <section class="project" id="rrt-uuv">
+      <div class="wrap">
+        <p class="label signal">Motion planning &middot; Nuclear inspection</p>
+        <div class="project-head"><h2>Dose-aware RRT* path planning for a UUV in nuclear spent-fuel and reactor pools</h2><span class="status">Research</span></div>
+        <div class="case">
+          <div class="prose"><p>A path planner for an autonomous underwater vehicle that can inspect nuclear reactor and spent-fuel pools while keeping clear of dangerous radiation and heat.</p>
+<ul>
+<li>Generated realistic radiation and temperature maps of the pool with <strong>OpenMC</strong> simulations.</li>
+<li>Converted the simulation output into a 3D point cloud in ROS 2 / RViz, creating a virtual inspection environment.</li>
+<li>Simulated a URDF-based robot in ROS 2 and tracked its motion through the mapped radiation field.</li>
+<li>Applied a dose- and temperature-aware RRT* to plan safe, near-optimal inspection paths.</li>
+</ul></div>
+          <aside class="facts"><dl><dt>Stack</dt><dd>ROS 2, RViz, URDF, OpenMC, Python</dd></dl><div class="links"><a href="https://github.com/JoelVGeorge2003/RRT-Fuel-Pool" target="_blank" rel="noopener">Code on GitHub &rarr;</a></div></aside>
+        </div>
+        <div class="gallery pair"><figure class="fit"><img src="../assets/img/uuv-1.jpg" alt="RViz digital twin of the reactor pool, transfer canal and spent-fuel pool, filled with the dose field" loading="lazy"><figcaption>RViz digital twin of the reactor pool, transfer canal and spent-fuel pool, filled with the dose field</figcaption></figure><figure class="fit"><img src="../assets/img/uuv-2.jpg" alt="Angled view of the simulated pool environment" loading="lazy"><figcaption>Angled view of the simulated pool environment</figcaption></figure><figure class="fit"><img src="../assets/img/uuv-3.jpg" alt="Side view of the planned path through the radiation field" loading="lazy"><figcaption>Side view of the planned path through the radiation field</figcaption></figure><figure class="fit"><img src="../assets/img/uuv-4.jpg" alt="RRT* search tree (red) and the planned UUV path (green)" loading="lazy"><figcaption>RRT* search tree (red) and the planned UUV path (green)</figcaption></figure></div>
+      </div>
+    </section>
+    <section class="project" id="solar">
+      <div class="wrap">
+        <p class="label signal">Remote sensing &middot; Energy</p>
+        <div class="project-head"><h2>A satellite-based system for solar farm site assessment</h2><span class="status">Research</span></div>
+        <div class="case">
+          <div class="prose"><p>A satellite-driven framework that scores how suitable a location is for large-scale solar using open Earth-observation and climate data.</p>
+<ul>
+<li>Combines solar irradiance, terrain slope and elevation, vegetation density (NDVI) and soil moisture for any coordinate.</li>
+<li>Each factor is normalised and passed through a physics-informed model to produce a <strong>Solar Suitability Index</strong> from 0 to 100.</li>
+<li>Turns raw satellite data into transparent, scalable guidance for early-stage site selection.</li>
+</ul>
+<h3>Results</h3>
+<p>Scores matched real-world deployment patterns. High-irradiance desert regions scored above 90, while densely vegetated, low-irradiance regions scored far lower, showing the model separates strong and weak sites reliably.</p></div>
+          <aside class="facts"><dl><dt>Inputs</dt><dd>Irradiance, slope, elevation, NDVI, soil moisture</dd><dt>Output</dt><dd>Solar Suitability Index, 0&ndash;100</dd></dl><div class="links"><a href="https://drive.google.com/file/d/1HB980wyavEwdrImxf-wGyrHXh7YMH0FG/view" target="_blank" rel="noopener">Read the paper (unpublished manuscript) &rarr;</a><a href="https://github.com/JoelVGeorge2003/Solar_Satellite" target="_blank" rel="noopener">Code on GitHub &rarr;</a></div></aside>
+        </div>
+        <div class="tables stack"><div class="table-scroll"><table class="results grid-table"><caption>Table I. Environmental inputs</caption><thead><tr><th>Site</th><th>NDVI (median)</th><th>Elevation (m)</th><th>Slope (deg)</th><th>Soil moisture</th><th>Irradiance, 10 yr (kWh/m&sup2;/yr)</th></tr></thead><tbody><tr><th>TX, USA</th><td>0.0741</td><td>1322.9</td><td>1.11</td><td>0.1367</td><td>2091.7</td></tr><tr><th>Bhadla, IN</th><td>0.0658</td><td>175.5</td><td>0.76</td><td>0.1093</td><td>1982.7</td></tr><tr><th>Egypt</th><td>0.0851</td><td>477.56</td><td>0.00</td><td>0.0787</td><td>2388.1</td></tr><tr><th>Argentina</th><td>0.4403</td><td>224.30</td><td>0.00</td><td>0.2154</td><td>1937.5</td></tr><tr><th>Sweden</th><td>0.8504</td><td>534.02</td><td>0.00</td><td>0.4000</td><td>909.0</td></tr></tbody></table></div><div class="table-scroll"><table class="results grid-table"><caption>Table II. Normalised sub-scores and final suitability score</caption><thead><tr><th>Site</th><th>S<sub>I</sub> irradiance</th><th>S<sub>S</sub> slope</th><th>S<sub>V</sub> NDVI</th><th>S<sub>M</sub> moisture</th><th>S<sub>E</sub> elevation</th><th>Final (0&ndash;100)</th></tr></thead><tbody><tr><th>TX, USA</th><td>0.9098</td><td>1.0000</td><td>1.0000</td><td>1.0000</td><td>0.7000</td><td>94.62</td></tr><tr><th>Bhadla, IN</th><td>0.8189</td><td>1.0000</td><td>1.0000</td><td>1.0000</td><td>1.0000</td><td>92.21</td></tr><tr><th>Egypt</th><td>1.0000</td><td>1.0000</td><td>1.0000</td><td>1.0000</td><td>1.0000</td><td>100.00</td></tr><tr><th>Argentina</th><td>0.7813</td><td>1.0000</td><td>0.8000</td><td>0.7000</td><td>1.0000</td><td>83.99</td></tr><tr><th>Sweden</th><td>0.0000</td><td>1.0000</td><td>0.4000</td><td>0.7000</td><td>1.0000</td><td>43.20</td></tr></tbody></table></div></div>
+        <div class="gallery five"><figure class="fit"><img src="../assets/img/solar-texas.jpg" alt="Solar suitability map, Hudspeth County, Texas, USA" loading="lazy"><figcaption>Hudspeth County, Texas, USA: score 94.62</figcaption></figure><figure class="fit"><img src="../assets/img/solar-bhadla.jpg" alt="Solar suitability map, Bhadla Solar Park, Rajasthan, India" loading="lazy"><figcaption>Bhadla Solar Park, Rajasthan, India: score 92.21</figcaption></figure><figure class="fit"><img src="../assets/img/solar-egypt.jpg" alt="Solar suitability map, Al Wadi Al Gadid desert, Egypt" loading="lazy"><figcaption>Al Wadi Al Gadid desert, Egypt: score 100.00</figcaption></figure><figure class="fit"><img src="../assets/img/solar-argentina.jpg" alt="Solar suitability map, Minas Department, C&oacute;rdoba, Argentina" loading="lazy"><figcaption>Minas Department, C&oacute;rdoba, Argentina: score 83.99</figcaption></figure><figure class="fit"><img src="../assets/img/solar-sweden.jpg" alt="Solar suitability map, &Ouml;rnsk&ouml;ldsvik, Sweden" loading="lazy"><figcaption>&Ouml;rnsk&ouml;ldsvik, Sweden: score 43.20</figcaption></figure></div>
+      </div>
+    </section>
+
+    <section class="project" id="agripulse">
+      <div class="wrap">
+        <p class="label signal">Full-stack &middot; Applied AI</p>
+        <div class="project-head"><h2>AgriPulse: a forward-deployed AI analyst for ag businesses</h2><span class="status">Live</span></div>
+        <div class="case">
+          <div class="prose"><p>A U.S. agricultural intelligence platform that brings commodity prices, crop production, weather, trade and farm decision support into one interface.</p>
+<ul>
+<li>Users pick a state, crop, acreage and growth stage to see production statistics, 20-year price trends, weather risks and AI-generated recommendations.</li>
+<li>The <strong>Farmer Copilot</strong> combines regional, production, pricing and weather context to return recommendations, alternatives, sources, limitations and confidence scores.</li>
+<li>Data comes from USDA NASS, USDA FAS GATS and Open-Meteo.</li>
+</ul></div>
+          <aside class="facts"><dl><dt>Frontend</dt><dd>React, TypeScript, Vite, Recharts, React Simple Maps, Leaflet, React Router</dd><dt>Backend</dt><dd>Node.js, Express, TypeScript, Prisma, Supabase Postgres</dd><dt>Intelligence service</dt><dd>Python, FastAPI</dd><dt>Hosting</dt><dd>Vercel</dd></dl><div class="links"><a href="https://agripulse-dashboard.vercel.app/" target="_blank" rel="noopener">Open the live dashboard &rarr;</a><a href="https://drive.google.com/file/d/1gxDDXP3TIArIj45SnWSRVikINVHTVf9C/view" target="_blank" rel="noopener">Watch the demo video &rarr;</a></div></aside>
+        </div>
+        <div class="gallery wide"><figure class="fit"><img src="../assets/img/agripulse-map.jpg" alt="AgriPulse national production explorer: US map coloured by leading crop, with Iowa production detail" loading="lazy"><figcaption>National production explorer: each state coloured by its leading crop, with live USDA NASS detail for the selected state</figcaption></figure><figure class="fit"><img src="../assets/img/agripulse-arch.jpg" alt="AgriPulse system architecture diagram" loading="lazy"><figcaption>System architecture: React frontend, Node/Express API, Python FastAPI reasoning layer with Llama 3, Supabase PostgreSQL, and USDA and Open-Meteo data</figcaption></figure></div><p class="cta" style="margin-top:20px"><a class="btn primary" href="https://agripulse-dashboard.vercel.app/" target="_blank" rel="noopener">Open the live dashboard &rarr;</a><a class="btn" href="https://drive.google.com/file/d/1gxDDXP3TIArIj45SnWSRVikINVHTVf9C/view" target="_blank" rel="noopener">Watch the demo video &rarr;</a></p>
+      </div>
+    </section>
+    <section class="project" id="ct-collimator">
+      <div class="wrap">
+        <p class="label signal">Medical robotics &middot; Electro-mechanical control</p>
+        <div class="project-head"><h2>Adaptive CT scanner collimator: electro-mechanical actuation and control</h2><span class="status">Research</span></div>
+        <div class="case">
+          <div class="prose"><p>Graduate research at Drexel University with Dr. Allon Guez: an electro-mechanical actuation system for an adaptive CT scanner collimator, modelled in MATLAB/Simulink, to reduce the radiation dose patients receive.</p>
+<ul>
+<li><strong>Goal.</strong> Model and validate a multi-leaf dynamic collimation mechanism that can shape the x-ray beam precisely during CT acquisition.</li>
+<li><strong>Simulation.</strong> Path planning, DC motor dynamics, closed-loop position control, leaf trajectory tracking and a mechanical aperture visualisation in one model.</li>
+<li><strong>Control tuning.</strong> Tracked actuator current, angular velocity and position error as each leaf follows its commanded angular profile, then tuned the loop for stable motion, less overshoot and better positioning accuracy.</li>
+<li><strong>Result.</strong> A 0.2 s response time with coordinated leaf motion for adaptive x-ray beam modulation.</li>
+</ul>
+<p>The larger aim is better dose efficiency in CT: faster, more precise, patient-specific collimation.</p></div>
+          <aside class="facts"><dl><dt>Where</dt><dd>Drexel University</dd><dt>Advisor</dt><dd>Dr. Allon Guez</dd><dt>When</dt><dd>Sept 2025 &ndash; Jan 2026</dd><dt>Tools</dt><dd>MATLAB, Simulink, CAD</dd><dt>Key result</dt><dd>0.2 s leaf response time</dd></dl><div class="links"><a href="https://www.linkedin.com/posts/joel-v-george03_i-have-been-working-under-dr-allon-guez-activity-7478997988372205568-nvp0" target="_blank" rel="noopener">LinkedIn post &rarr;</a><a href="../research.html#ct-collimator-research">On the research page &rarr;</a></div></aside>
+        </div>
+        <div class="gallery"><figure class="fit"><img src="../assets/img/ct-cad.jpg" alt="CT collimator: CAD render of the collimator leaves and their DC-motor drives" loading="lazy"><figcaption>CAD render of the collimator leaves and their DC-motor drives</figcaption></figure><figure class="fit"><img src="../assets/img/ct-drawing.jpg" alt="CT collimator: Engineering drawing of a collimator leaf (mm)" loading="lazy"><figcaption>Engineering drawing of a collimator leaf (mm)</figcaption></figure><figure class="fit"><img src="../assets/img/ct-simulink.jpg" alt="CT collimator: Simulink model: path planner driving three DC-motor leaf actuators" loading="lazy"><figcaption>Simulink model: path planner driving three DC-motor leaf actuators</figcaption></figure><figure class="fit"><img src="../assets/img/ct-beam.jpg" alt="CT collimator: Beam geometry: leaves shaping the x-ray fan around the patient" loading="lazy"><figcaption>Beam geometry: leaves shaping the x-ray fan around the patient</figcaption></figure><figure class="fit"><img src="../assets/img/ct-gantry.jpg" alt="CT collimator: 3D visualisation of the collimator in the CT gantry" loading="lazy"><figcaption>3D visualisation of the collimator in the CT gantry</figcaption></figure><figure class="fit"><img src="../assets/img/ct-tracking.jpg" alt="CT collimator: Aperture visualisation and leaf position tracking, commanded vs actual" loading="lazy"><figcaption>Aperture visualisation and leaf position tracking, commanded vs actual</figcaption></figure></div>
+      </div>
+    </section>
+
+    <section class="project" id="battery">
+      <div class="wrap">
+        <p class="label signal">Controls &middot; Energy storage</p>
+        <div class="project-head"><h2>Digital twin for ultra-fast charging of a 625 Ah lithium-ion battery</h2><span class="status">Simulation</span></div>
+        <div class="case">
+          <div class="prose"><p>A Simulink digital-twin architecture for charging and monitoring a lithium-ion pack, with anode-potential safety enforcement.</p>
+<ul>
+<li><strong>Why.</strong> Move beyond fixed CC&ndash;CV charging so the charger respects internal electrochemical limits in real time.</li>
+<li>Measured pack voltage and current, with configurable disturbances, feed a twin estimator that reconstructs SOC, anode potential, overpotential, RC voltage and adaptive ohmic resistance.</li>
+<li>A parameter-adaptation block updates the model online and computes residuals for fault detection.</li>
+<li><strong>Key safety layer.</strong> Constraint monitors turn estimated electrochemical limits into current bounds that gate the CC&ndash;CV current request, reducing lithium-plating risk during aggressive fast charging.</li>
+<li>Estimation, adaptation, constraint enforcement and fault flagging are kept separate, so charging stays robust under sensor noise and model mismatch.</li>
+</ul></div>
+          <aside class="facts"><dl><dt>Tool</dt><dd>MATLAB / Simulink</dd><dt>Pack</dt><dd>625 Ah Li-ion</dd><dt>Focus</dt><dd>State estimation, safety constraints, fault detection</dd><dt>When</dt><dd>December 2025</dd></dl><div class="links"><a href="https://www.linkedin.com/posts/joel-v-george03_batteryengineer-simualtion-matlab-activity-7478993147382087680-Cz-t" target="_blank" rel="noopener">LinkedIn post &rarr;</a><a href="../research.html#battery-research">On the research page &rarr;</a></div></aside>
+        </div>
+        <div class="gallery charts"><figure><img src="../assets/img/battery-simulink.jpg" alt="Simulink model of the battery digital twin" loading="lazy"><figcaption>Simulink architecture: twin estimator, parameter adaptation, constraint monitor and CC&ndash;CV current request, with fault flagging</figcaption></figure></div>
+      </div>
+    </section>
+    <section class="project" id="agv">
+      <div class="wrap">
+        <p class="label signal">Mechanical design &middot; Logistics</p>
+        <div class="project-head"><h2>Omni-directional AGV for warehouses and industry</h2><span class="status">Concept design</span></div>
+        <div class="case">
+          <div class="prose"><p>A conceptual design for a fully autonomous logistics AGV inspired by forklift operations: mecanum-wheel omnidirectional mobility, an adjustable air-suspension chassis for engaging loads, dual LiDAR perception and full 360&deg; safety coverage.</p>
+<p class="muted">This is my own design replica of the Fraunhofer O3dyn, made only to show my skills in design, control and embedded systems. I don&rsquo;t intend to commercialise or open-source it; design and patent rights belong to the original owner.</p></div>
+          <aside class="facts"><dl><dt>Mobility</dt><dd>Mecanum wheels, air suspension</dd><dt>Perception</dt><dd>Dual LiDAR, 360&deg; safety field</dd></dl></aside>
+        </div>
+        <div class="gallery"><figure class="fit"><img src="../assets/img/agv-1.jpg" alt="Omni-directional AGV CAD render" loading="lazy"><figcaption>CAD render, three-quarter view of the chassis and frame</figcaption></figure><figure class="fit"><img src="../assets/img/agv-2.jpg" alt="Omni-directional AGV CAD render" loading="lazy"><figcaption>Close-up of the mecanum wheel and air-suspension linkage</figcaption></figure><figure class="fit"><img src="../assets/img/agv-3.jpg" alt="Omni-directional AGV CAD render" loading="lazy"><figcaption>Rear three-quarter view with the electronics enclosure</figcaption></figure><figure class="fit"><img src="../assets/img/agv-4.jpg" alt="Omni-directional AGV CAD render" loading="lazy"><figcaption>Front view showing the wheel arms and LiDAR mounts</figcaption></figure></div>
+      </div>
+    </section>
+    <section class="project" id="track">
+      <span id="power-loss"></span>
+      <div class="wrap">
+        <p class="label signal">Mechanical design &middot; Mobility</p>
+        <div class="project-head"><h2>Suspension-integrated belt-driven track system for UGVs</h2><span class="status">Virtual prototype</span></div>
+        <div class="case">
+          <div class="prose"><p>A compact belt-driven tracked propulsion system with integrated suspension and triple coil-spring bogies for better stability and traction on uneven ground. It is meant as a modular mobility platform for agricultural and reconnaissance UGVs, built for low-profile integration and harsh outdoor conditions.</p>
+<h3>Dynamic power-loss model</h3>
+<p>To size the drive, I built a MATLAB control-system model of power transmission losses as the suspension compresses over terrain. PID control holds the target power output while accounting for mechanical inefficiencies and terrain-induced suspension changes, and efficiency, compression behaviour and control response are visualised in multi-plot analysis.</p>
+<p>Validated through virtual modelling and simulation, at the pre-fabrication stage.</p></div>
+          <aside class="facts"><dl><dt>Tools</dt><dd>Fusion 360, kinematic simulation (suspension and track path), MATLAB</dd><dt>Control</dt><dd>PID power-output control</dd><dt>Manufacturing</dt><dd>CAM-ready for CNC or laser-cut parts</dd><dt>Next</dt><dd>Motor drivers, encoders, embedded control</dd></dl><div class="links"><a href="https://github.com/JoelVGeorge2003/Matlab/blob/0d1d0ad8b2bb0a0a8371c419ba32236981f7e29a/Dynamic%20Power%20Loss%20Modeling%20in%20Tracked%20Vehicle%20Suspension" target="_blank" rel="noopener">Power-loss model on GitHub &rarr;</a></div></aside>
+        </div>
+        <div class="gallery pair"><figure class="fit"><img src="../assets/img/track-1.jpg" alt="CAD render of the belt-driven track module with coil-spring bogies" loading="lazy"><figcaption>Track module with triple coil-spring bogies</figcaption></figure><figure class="fit"><img src="../assets/img/track-2.jpg" alt="CAD render of the track module from the drive-sprocket side" loading="lazy"><figcaption>Drive-sprocket side, showing the suspension linkage</figcaption></figure></div>
+      </div>
+    </section>
+    <section class="project" id="zaffra">
+      <div class="wrap">
+        <p class="label signal">Agritech &middot; Multi-arm robotics</p>
+        <div class="project-head"><h2>ZAFFRA: a saffron harvester for precision agriculture</h2><span class="status">Concept</span></div>
+        <div class="case">
+          <div class="prose"><p>A multi-arm robotic concept for automated saffron harvesting with four 6-DOF arms: two stigma-harvest arms, a soft-gripper arm that stabilises the bulb, and a petal-removal arm, all synchronised with a conveyor for continuous processing.</p>
+<ul>
+<li><strong>Vision and control:</strong> NVIDIA Jetson Orin Nano, Arducam Sony IMX477 cameras, multi-model detection of saffron parts, depth estimation, coordinated inverse kinematics, shadowless lighting and a 7&Prime; HMI for calibration.</li>
+<li><strong>Targets:</strong> precise isolation of stigma, petals and bulbs within a 25 cm workspace per arm, less manual labour on high-volume farms, and consistent extraction quality within a 12 V / 30 A power envelope.</li>
+</ul></div>
+          <aside class="facts"><dl><dt>Arms</dt><dd>4 &times; 6-DOF</dd><dt>Compute</dt><dd>Jetson Orin Nano</dd><dt>Power</dt><dd>12 V, 30 A</dd></dl></aside>
+        </div>
+        <div class="solo" style="max-width:760px;margin-top:40px"><div class="videos"><a class="video" href="https://www.youtube.com/watch?v=vCORmm3gu2s" data-yt="vCORmm3gu2s" target="_blank" rel="noopener"><span class="video-frame"><img src="https://i.ytimg.com/vi/vCORmm3gu2s/hqdefault.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></span><span class="video-title">ZAFFRA concept walkthrough</span></a></div></div><div class="gallery pair"><figure class="fit"><img src="../assets/img/zaffra-1.jpg" alt="ZAFFRA saffron harvester CAD render" loading="lazy"><figcaption>CAD render: four arms around the central sorting conveyor</figcaption></figure><figure class="fit"><img src="../assets/img/zaffra-2.jpg" alt="ZAFFRA saffron harvester CAD render" loading="lazy"><figcaption>Front three-quarter view with the control panel</figcaption></figure><figure class="fit"><img src="../assets/img/zaffra-3.jpg" alt="ZAFFRA saffron harvester CAD render" loading="lazy"><figcaption>Front view of the vision cameras and pickers</figcaption></figure><figure class="fit"><img src="../assets/img/zaffra-drawing.jpg" alt="ZAFFRA main frame engineering drawing" loading="lazy"><figcaption>Main frame drawing with overall dimensions (870 &times; 546 mm footprint)</figcaption></figure></div>
+      </div>
+    </section>
+    <section class="project" id="drones">
+      <div class="wrap">
+        <p class="label signal">Aerial robotics</p>
+        <div class="project-head"><h2>Drones: surveillance hexacopter and FPV build</h2><span class="status">Built</span></div>
+        <div class="case">
+          <div class="prose"><h3>Hexacopter for day and night surveillance</h3>
+<p>This was one of our dream projects, and we finally pulled it off. A surveillance drone for border watch and search-and-rescue that works after dark and recognises faces in flight. Troubleshooting it and working through the design hardships gave us a broad insight into unmanned aerial vehicles.</p>
+<ul>
+<li><strong>Night surveillance</strong> using high-beam lights</li>
+<li><strong>On-flight facial recognition</strong></li>
+<li><strong>750 g</strong> additional payload capacity</li>
+<li><strong>40-minute</strong> flight time</li>
+<li><strong>Object spotting</strong> from the air with a laser module</li>
+</ul>
+<p>We completed it within a budget of just INR 40,000. Built with my colleague Daksh Sharma and guided by Dr Lala Bhaskar, who helped us implement the technology within tight budget constraints, as an in-house training project at Amity School of Engineering &amp; Technology, Noida.</p>
+<p class="muted">Built Apr &ndash; Aug 2023</p>
+<h3>FPV (first-person-view) drone</h3>
+<p>A hand-built FPV quad on a carbon-fibre frame.</p>
+<figure class="inline-fig"><img src="../assets/img/fpv-1.jpg" alt="The FPV drone on a carbon-fibre frame, mid-build on the workbench" loading="lazy"><figcaption>Mid-build on the bench</figcaption></figure>
+<p><a href="https://drive.google.com/file/d/1BBn-OA563UVIxobxJ_Aw-GJobQBdkVvS/view" target="_blank" rel="noopener"><strong>Watch the FPV video &rarr;</strong></a></p>
+<p class="muted">Built Aug 2023 &ndash; Aug 2024 &middot; Development cost $300</p></div>
+          <aside class="facts"><dl><dt>Payload</dt><dd>750 g additional</dd><dt>Flight time</dt><dd>40 minutes</dd><dt>Features</dt><dd>High-beam night lights, on-flight face recognition, laser object spotting</dd><dt>Budget</dt><dd>INR 40,000</dd><dt>Team</dt><dd>Joel V George, Daksh Sharma &middot; guide Dr Lala Bhaskar</dd></dl></aside>
+        </div>
+        <div class="gallery"><figure><img src="../assets/img/drone-4.jpg" alt="The surveillance drone on the ground, propellers fitted" loading="lazy"><figcaption>Ready for a test flight</figcaption></figure><figure><img src="../assets/img/drone-2.jpg" alt="Top view of the drone with its two high-beam light panels" loading="lazy"><figcaption>High-beam lights for night surveillance</figcaption></figure><figure><img src="../assets/img/drone-1.jpg" alt="The drone with its radio transmitter" loading="lazy"><figcaption>With its radio transmitter</figcaption></figure><figure><img src="../assets/img/drone-3.jpg" alt="Joel and Daksh Sharma holding the finished drone" loading="lazy"><figcaption>With Daksh Sharma and the finished build</figcaption></figure></div>
+      </div>
+    </section>
+    <section class="project" id="vest">
+      <div class="wrap">
+        <p class="label signal">Defence tech &middot; Embedded sensing</p>
+        <div class="project-head"><h2>Smart bulletproof vest with real-time health monitoring and casualty assessment</h2><span class="status">Research internship</span></div>
+        <div class="case">
+          <div class="prose"><p>Built during my R&amp;D internship at IIIT Kottayam. Force sensors, accelerometers and a pulse sensor are integrated with an ARM STM32F103C6 to stream, in real time, the force applied to the vest and the wearer&rsquo;s vital signs, so that injuries to military personnel can be assessed quickly. The vest design was validated with finite element analysis.</p></div>
+          <aside class="facts"><dl><dt>Controller</dt><dd>STM32F103C6 (ARM)</dd><dt>Sensors</dt><dd>Force, accelerometer, pulse</dd><dt>Analysis</dt><dd>FEA</dd><dt>When</dt><dd>May &ndash; Aug 2024</dd></dl><div class="links"><a href="../assets/certs/iiit-kottayam-internship.pdf" target="_blank" rel="noopener">Internship certificate &rarr;</a></div></aside>
+        </div>
+        <div class="gallery"><figure class="fit"><img src="../assets/img/vest-cad.jpg" alt="Smart vest: CAD model of the vest" loading="lazy"><figcaption>CAD model of the vest</figcaption></figure><figure class="fit"><img src="../assets/img/vest-fea-front.jpg" alt="Smart vest: FEA safety-factor comparison, front view" loading="lazy"><figcaption>FEA safety-factor comparison, front view</figcaption></figure><figure class="fit"><img src="../assets/img/vest-fea-side.jpg" alt="Smart vest: FEA safety-factor comparison, side view" loading="lazy"><figcaption>FEA safety-factor comparison, side view</figcaption></figure><figure class="fit"><img src="../assets/img/vest-harness.jpg" alt="Smart vest: Sensor harness layout routed to the controller box" loading="lazy"><figcaption>Sensor harness layout routed to the controller box</figcaption></figure><figure class="fit"><img src="../assets/img/vest-imu.jpg" alt="Smart vest: Accelerometer circuit on the I&sup2;C bus" loading="lazy"><figcaption>Accelerometer circuit on the I&sup2;C bus</figcaption></figure><figure class="fit"><img src="../assets/img/vest-force.jpg" alt="Smart vest: Force-sensor amplifier circuit (OPA171)" loading="lazy"><figcaption>Force-sensor amplifier circuit (OPA171)</figcaption></figure></div>
+      </div>
+    </section>
+    <section class="project" id="hydroponics">
+      <div class="wrap">
+        <p class="label signal">Embedded systems &middot; Urban farming</p>
+        <div class="project-head"><h2>Indoor hydroponics and HYDROPOD</h2><span class="status">Concept</span></div>
+        <div class="case">
+          <div class="prose"><h3>Indoor hydroponic system</h3>
+<p>A compact system for apartments and restaurants that grows pesticide-free vegetables year-round, with automated control of nutrients, lighting and climate in a small footprint.</p>
+<p><strong>Tech:</strong> STM32 (embedded C++), custom AC&ndash;DC regulation and protection, pH and TDS sensing, temperature and humidity monitoring, pumps and aeration, fans and heaters, full-spectrum LED grow lights, a 15&Prime; touchscreen HMI, and wireless streaming for remote monitoring.</p>
+<p><strong>Expected impact:</strong> fully closed-loop control on standard 110&ndash;240 V AC, aiming for more than 90% less manual intervention and stable yields regardless of season.</p>
+<h3>HYDROPOD</h3>
+<p>A modern hydroponic pod system for urban apartments, shown here as a rendered concept.</p></div>
+          <aside class="facts"><dl><dt>Controller</dt><dd>STM32</dd><dt>Sensing</dt><dd>pH, TDS, temperature, humidity</dd><dt>Interface</dt><dd>15&Prime; touchscreen HMI, wireless</dd></dl></aside>
+        </div>
+        <div class="gallery three"><figure class="fit"><img src="../assets/img/hydro-concept.jpg" alt="HYDROPOD: Concept render of HYDROPOD in a home" loading="lazy"><figcaption>Concept render of HYDROPOD in a home</figcaption></figure><figure class="fit"><img src="../assets/img/hydro-cad.jpg" alt="HYDROPOD: CAD model with grow trays, controller and sensor mounts" loading="lazy"><figcaption>CAD model with grow trays, controller and sensor mounts</figcaption></figure><figure class="fit"><img src="../assets/img/hydro-drawing.jpg" alt="HYDROPOD: Engineering drawing, HYDROPOD draft 2" loading="lazy"><figcaption>Engineering drawing, HYDROPOD draft 2</figcaption></figure></div>
+      </div>
+    </section>
+
+    <section id="leadership-peek">
+      <div class="wrap">
+        <div class="sec-head"><div><p class="label">Leadership</p><h2>Beyond the lab</h2></div><a href="../leadership.html">See all leadership</a></div>
+        <div class="peek">
+          <a href="../leadership.html#spin"><img src="../assets/img/spin-2024.jpg" alt="" loading="lazy"><span class="peek-meta">2024</span><strong>Editorial Head, SPIN 2024</strong></a>
+          <a href="../leadership.html#esdrc"><img src="../assets/img/esdrc-rc-race.jpg" alt="" loading="lazy"><span class="peek-meta">2024</span><strong>Secretary, ESDRC Amity</strong></a>
+          <a href="../leadership.html#robowars"><img src="../assets/img/robowars-2024.jpg" alt="" loading="lazy"><span class="peek-meta">2024</span><strong>Organiser, ROBOWARS</strong></a>
+        </div>
+      </div>
+    </section>
+
+    <section id="explainers">
+      <div class="wrap">
+        <p class="label signal">Video</p>
+        <h2>Deep-tech explainers</h2>
+        <p class="muted">Short videos where I break down deep-tech topics on my channel <a href="https://www.youtube.com/@analyzethis_robotics" target="_blank" rel="noopener">analyzethis_robotics</a>.</p>
+        <div class="videos" style="margin-top:28px"><a class="video" href="https://www.youtube.com/watch?v=LczkdrVPDn4" data-yt="LczkdrVPDn4" target="_blank" rel="noopener"><span class="video-frame"><img src="https://i.ytimg.com/vi/LczkdrVPDn4/hqdefault.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></span><span class="video-title">Quantum computing, explained for rookies like me</span></a><a class="video" href="https://www.youtube.com/watch?v=hDssdLFG8gQ" data-yt="hDssdLFG8gQ" target="_blank" rel="noopener"><span class="video-frame"><img src="https://i.ytimg.com/vi/hDssdLFG8gQ/hqdefault.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></span><span class="video-title">Drone shows, explained</span></a><a class="video" href="https://www.youtube.com/watch?v=B47vXEsgoIk" data-yt="B47vXEsgoIk" target="_blank" rel="noopener"><span class="video-frame"><img src="https://i.ytimg.com/vi/B47vXEsgoIk/hqdefault.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></span><span class="video-title">Nuclear weapons, explained</span></a><a class="video" href="https://www.youtube.com/watch?v=rebUDt2lj10" data-yt="rebUDt2lj10" target="_blank" rel="noopener"><span class="video-frame"><img src="https://i.ytimg.com/vi/rebUDt2lj10/hqdefault.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></span><span class="video-title">How did SpaceX catch its booster mid-air?</span></a><a class="video" href="https://www.youtube.com/watch?v=wwPPPRVGE7U" data-yt="wwPPPRVGE7U" target="_blank" rel="noopener"><span class="video-frame"><img src="https://i.ytimg.com/vi/wwPPPRVGE7U/hqdefault.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></span><span class="video-title">How to build a robot: product development, explained by robotics engineers</span></a><a class="video" href="https://www.youtube.com/watch?v=gNPI4wzHdLc" data-yt="gNPI4wzHdLc" target="_blank" rel="noopener"><span class="video-frame"><img src="https://i.ytimg.com/vi/gNPI4wzHdLc/hqdefault.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></span><span class="video-title">How John Deere became the Tesla of farming</span></a></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="wrap">
+      <p class="label">Building something hard? Let&rsquo;s talk.</p>
+      <p class="mega" style="margin:0"><a href="mailto:jokadammanitta@gmail.com">jokadammanitta@gmail.com</a></p>
+      <div class="footer-grid">
+        <nav class="socials" aria-label="Profiles">
+        <a href="https://www.linkedin.com/in/joel-v-george03/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/JoelVGeorge2003" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.kaggle.com/joelvgeorge" target="_blank" rel="noopener">Kaggle</a>
+        <a href="https://app.joinhandshake.com/profiles/joelvgeorge" target="_blank" rel="noopener">Handshake</a>
+        <a href="https://joelvgeorge.substack.com/" target="_blank" rel="noopener">Substack</a>
+        <a href="https://www.instagram.com/joelvgeorge_/" target="_blank" rel="noopener">Instagram</a>
+        </nav>
+        <p class="copyright">&copy; <span data-year></span> Joel V George &middot; Philadelphia, PA</p>
+      </div>
+    </div>
+  </footer>
+  <script src="../assets/site.js"></script>
+</body>
+</html>

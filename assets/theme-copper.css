@@ -1,0 +1,37 @@
+/* Theme: Copper Atelier — porcelain silk, warm limestone, burnished copper, obsidian black.
+   Link this after style.css to apply. */
+:root {
+  --bronze:
+    radial-gradient(45% 140% at 58% 45%, rgba(255,196,150,.38), transparent 70%),
+    repeating-radial-gradient(circle at 30% 40%, rgba(0,0,0,.06) 0 1px, transparent 1px 4px),
+    repeating-radial-gradient(circle at 72% 60%, rgba(255,210,170,.05) 0 2px, transparent 2px 7px),
+    linear-gradient(100deg, #3e1c0f 0%, #6f3418 26%, #a2582e 52%, #6f3418 78%, #3a1a0d 100%);
+  --walnut: linear-gradient(180deg, #17181b, #111214);
+  --blue: #16171a; --blue-deep: #8f4a26; --ivory: #ece7e1;
+  --bg: light-dark(#f5f2ee, #111214);
+  --bg-2: light-dark(#e9e3da, #1b1c1f);
+  --ink: light-dark(#16171a, #ece7e1);
+  --ink-soft: light-dark(#45464a, #c9c2b8);
+  --muted: light-dark(#7e776e, #8f8a83);
+  --rule: light-dark(#16171a, #cbc2b5);
+  --hair: light-dark(#ddd5c9, #2a2b2f);
+  --forest: light-dark(#16171a, #ece7e1);
+  --signal: light-dark(#8f4a26, #d58d62);
+  --hover: light-dark(#8f4a26, #e0a37c);
+}
+.btn.primary { color: var(--bg); }
+.btn:hover { background: #8f4a26; border-color: #8f4a26; color: #fff; }
+.filters button[aria-pressed="true"] { color: var(--bg); }
+.tile:hover { background: #16171a; color: #ece7e1; }
+.tile:hover .tile-area, .tile:hover p { color: #cbc2b5; }
+.tile:hover .tag { color: #e0a37c; }
+.status { background: none; border: 1px solid var(--signal); color: var(--signal); }
+.callout { border-left-color: var(--signal); background: color-mix(in srgb, #8f4a26 7%, transparent); }
+.ticker { background-color: #6f3418; border-bottom-color: #3e1c0f; }
+.ticker b { color: #ffd2b0; }
+.site-footer { background-color: #6f3418; }
+.site-footer a:hover { color: #ffd2b0; }
+.walnut { background-color: #16171a; }
+.walnut .label { color: #d58d62; }
+.walnut .focus button span { color: #a9a197; }
+.walnut .focus button:hover, .walnut .focus button:focus-visible, .walnut .focus button:hover span { color: #e0a37c; }
