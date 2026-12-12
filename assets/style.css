@@ -423,3 +423,6 @@ main > section:first-child { border-top: 0; }
 .award-callout { display: grid; grid-template-columns: 150px 1fr; gap: 20px; align-items: center; padding: 12px 18px 12px 12px; }
 .award-callout img { width: 100%; aspect-ratio: 4/5; object-fit: cover; object-position: center 35%; cursor: zoom-in; }
 @media (max-width: 560px) { .award-callout { grid-template-columns: 1fr; } }
+
+/* b-small-fix: tighter captions on small bento tiles (phones) */
+@media (max-width: 560px) { .bento a:not(.b-main) .b-tag { display: none; } .bento a:not(.b-main) .b-cap { padding: 32px 12px 10px; } .bento a:not(.b-main) .b-cap strong { font-size: 15px; } }
