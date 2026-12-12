@@ -431,3 +431,8 @@ main > section:first-child { border-top: 0; }
 .footer-cta { margin: 28px 0 8px; }
 .site-footer .btn.primary { background: #c9a75a; border-color: #c9a75a; color: #14223f; }
 .site-footer .btn.primary:hover { background: #fbf8f2; border-color: #fbf8f2; color: #14223f; }
+
+.gallery.pair.big { gap: 8px; }
+.gallery.pair.big img { aspect-ratio: 4/3; }
+.gallery.full { grid-template-columns: 1fr; }
+.gallery.charts.full img { max-height: none; }
