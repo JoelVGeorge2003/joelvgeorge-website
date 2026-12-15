@@ -436,3 +436,5 @@ main > section:first-child { border-top: 0; }
 .gallery.pair.big img { aspect-ratio: 4/3; }
 .gallery.full { grid-template-columns: 1fr; }
 .gallery.charts.full img { max-height: none; }
+
+.gallery.mc-stack { gap: 24px; max-width: 1040px; }
