@@ -438,3 +438,7 @@ main > section:first-child { border-top: 0; }
 .gallery.charts.full img { max-height: none; }
 
 .gallery.mc-stack { gap: 24px; max-width: 1040px; }
+
+/* hero-img-small */
+.hero-img { max-width: 340px; justify-self: end; object-position: 50% 30%; }
+@media (max-width: 860px) { .hero-img { justify-self: start; max-width: 300px; } }
