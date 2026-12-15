@@ -448,3 +448,7 @@ main > section:first-child { border-top: 0; }
   .hero-grid { grid-template-columns: minmax(0, 340px) minmax(0, 1fr); }
   .hero-img { order: -1; justify-self: start; }
 }
+
+/* intro keyword links (Joel, Dec 15) */
+.lead a.kw { color: var(--ink); text-decoration: underline; text-decoration-color: #B8913A; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.lead a.kw:hover { color: #8A6A24; }

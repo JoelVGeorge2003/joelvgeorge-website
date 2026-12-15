@@ -44,6 +44,12 @@ document.querySelectorAll('[data-year]').forEach(el => el.textContent = new Date
     apply(b.dataset.f);
     document.getElementById('work').scrollIntoView({ behavior: 'smooth' });
   }));
+  document.querySelectorAll('a.kw[data-f]').forEach(a => a.addEventListener('click', e => {
+    if (!grid) return;
+    e.preventDefault();
+    apply(a.dataset.f);
+    document.getElementById('work').scrollIntoView({ behavior: 'smooth' });
+  }));
   apply('all');
 }
 
