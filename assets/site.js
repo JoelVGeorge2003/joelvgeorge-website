@@ -67,3 +67,9 @@ window.addEventListener('message', e => {
   const f = document.querySelector('iframe.ap-embed');
   if (f && e.source === f.contentWindow && e.data && typeof e.data.apH === 'number') f.style.height = Math.ceil(e.data.apH) + 'px';
 });
+
+// Auto-size the CropMinder interactive stack iframe
+window.addEventListener('message', e => {
+  const f = document.querySelector('iframe.cm-embed');
+  if (f && e.source === f.contentWindow && e.data && typeof e.data.cmH === 'number') f.style.height = Math.ceil(e.data.cmH) + 'px';
+});
