@@ -482,4 +482,4 @@ main > section:first-child { border-top: 0; }
 .ap-embed { display: block; width: 100%; height: 820px; border: 0; background: transparent; }
 
 /* CropMinder interactive software stack (Joel, Dec 16) */
-.cm-embed { display: block; width: 100%; height: 1100px; border: 0; background: transparent; }
+.cm-embed { display: block; width: 100%; height: 860px; border: 0; background: transparent; }

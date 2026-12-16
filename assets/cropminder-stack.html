@@ -47,6 +47,9 @@ main{max-width:920px}h1{font-size:clamp(26px,3.4vw,38px)}.intro{font-size:15px}s
 @keyframes run{to{stroke-dashoffset:-24}}
 @media(prefers-reduced-motion:reduce){.flow{animation:none}}
 html.embed body{background:transparent}html.embed main{padding:0;max-width:none}html.embed h1,html.embed .intro,html.embed .note{display:none}
+@media(min-width:900px){html.embed main{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);grid-template-areas:"bar bar" "stage cap" "stage info" "stage .";grid-template-rows:auto auto auto 1fr;column-gap:20px}
+html.embed .bar{grid-area:bar}html.embed .stage{grid-area:stage;align-self:start}html.embed .cap{grid-area:cap;border-top:1px solid var(--hair);align-items:flex-start;flex-wrap:wrap;font-size:16px;padding:18px}html.embed .cap .dots{margin-left:0;width:100%;flex-wrap:wrap}
+html.embed .info{grid-area:info;grid-template-columns:1fr;margin-top:16px}html.embed svg{max-width:none;min-width:0}}
 </style>
 <script>if(window.self!==window.top)document.documentElement.classList.add('embed')</script>
 </head>
@@ -154,7 +157,7 @@ const bar=document.getElementById('bar');
 for(const k in FLOWS){const b=document.createElement('button');b.dataset.k=k;b.textContent='▶ '+FLOWS[k].n;b.addEventListener('click',()=>play(k));bar.appendChild(b)}
 const st=document.createElement('button');st.className='ghost';st.textContent='Reset';st.addEventListener('click',()=>{run++;clear();dot.setAttribute('opacity',0);cap.textContent='Choose a scenario above.';num.innerHTML='&bull;';dots.innerHTML='';document.querySelectorAll('#bar button').forEach(b=>b.classList.remove('on'))});bar.appendChild(st);
 const emb=document.documentElement.classList.contains('embed');
-if(emb){const post=()=>parent.postMessage({cmH:document.documentElement.scrollHeight},'*');const ro=new ResizeObserver(post);ro.observe(document.body);post();
+if(emb){const mn=document.querySelector('main'),post=()=>parent.postMessage({cmH:Math.ceil(mn.getBoundingClientRect().height)+4},'*');const ro=new ResizeObserver(post);ro.observe(mn);post();
  if(!reduce){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();play('pick')}},{threshold:.3});io.observe(svg)}}
 else if(!reduce)setTimeout(()=>play('pick'),900);
 }
