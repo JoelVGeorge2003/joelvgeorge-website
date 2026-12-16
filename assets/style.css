@@ -468,3 +468,7 @@ main > section:first-child { border-top: 0; }
 .sw-stack figure { margin: 0 auto; max-width: 1040px; background: #fff; border: 1px solid var(--hair); padding: clamp(8px, 2vw, 24px); }
 .sw-stack img { display: block; width: 100%; height: auto; cursor: zoom-in; }
 .sw-stack figcaption { font-size: 13px; color: var(--muted); padding-top: 10px; }
+
+/* AgriPulse images stacked full width (Joel, Dec 16) */
+.gallery.agri-stack { grid-template-columns: 1fr; gap: 32px; max-width: 1100px; }
+.gallery.agri-stack img { aspect-ratio: auto; height: auto; object-fit: contain; background: #fff; border: 1px solid var(--hair); }
