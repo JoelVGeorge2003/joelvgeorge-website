@@ -462,3 +462,9 @@ main > section:first-child { border-top: 0; }
 .up-ring span { width: calc(var(--size) - 14px); height: calc(var(--size) - 14px); border-radius: 50%; background: var(--bg, #FBF8F2); display: grid; place-items: center; font: 700 17px var(--text); color: var(--ink); }
 @property --p { syntax: '<number>'; inherits: true; initial-value: 0; }
 @keyframes up-fill { from { --p: 0; } }
+
+/* CropMinder software stack diagram (Joel, Dec 16) */
+.sw-stack { margin-top: 48px; }
+.sw-stack figure { margin: 0 auto; max-width: 1040px; background: #fff; border: 1px solid var(--hair); padding: clamp(8px, 2vw, 24px); }
+.sw-stack img { display: block; width: 100%; height: auto; cursor: zoom-in; }
+.sw-stack figcaption { font-size: 13px; color: var(--muted); padding-top: 10px; }
