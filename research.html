@@ -65,12 +65,6 @@
       <div class="wrap">
         <div class="sec-head"><div><p class="label">Graduate research</p><h2>Research projects</h2></div></div>
         <ul class="pubs">
-          <li id="jackal-research"><div class="venue">University of Pennsylvania<br>Nov 2026 &ndash; Present</div>
-            <div><h3>Local exploration and pose estimation: finding a car and approaching its rear</h3>
-            <p>A Clearpath Jackal is told a car&rsquo;s colour and type, then searches for it, works out which way it faces and drives to its rear. It searches a grid of 5 m cells in lawnmower order, with A* over a depth obstacle map. YOLO11n (OpenVINO) finds vehicles, a CIELAB colour test and CLIP check the colour and type, and a car-orientation network (CFV) reads the view (front, side, rear) from the image and its mirror. Depth plus odometry fix the car&rsquo;s centre, length and axis, which are drawn in RViz. The robot then checks the rear end from 3 m back, plans round the inflated car box with A*, aligns 1 m behind the bumper and reverses. Runs on ROS 2 Jazzy for Gazebo.</p>
-            <p style="margin-top:12px">In a 2-D simulator with a CFV stub, the rear approach succeeded in 12 of 12 runs at the default 8% orientation error. With 25% wrong orientation answers, the rear check raised success from 8 of 12 to 10 of 12.</p>
-            <div class="solo" style="max-width:760px;margin-top:20px"><div class="videos"><a class="video" href="https://www.youtube.com/watch?v=z9y1zqS47pA" data-yt="z9y1zqS47pA" target="_blank" rel="noopener"><span class="video-frame"><img src="https://i.ytimg.com/vi/z9y1zqS47pA/hqdefault.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></span><span class="video-title">Local exploration demo: finding a car and approaching its rear</span></a></div></div>
-            <p class="cta" style="margin-top:16px"><a class="btn primary" href="https://www.youtube.com/watch?v=z9y1zqS47pA" target="_blank" rel="noopener">Watch the demo &rarr;</a></p></div></li>
           <li id="autonav-research"><div class="venue">Drexel University<br>Mar &ndash; May 2026</div>
             <div><h3>Elevation-aware D* Lite path planning on a Clearpath Husky</h3>
             <p>Zhou Robotics Lab, with Dr. Lifeng Zhou. D* Lite planning over a 3D voxel map that fuses point clouds from three perception sources, with GPS and IMU fusion to build a traversability map. ROS 2 on an NVIDIA AGX Orin and an Intel NUC.</p>
