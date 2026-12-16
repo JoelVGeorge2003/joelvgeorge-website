@@ -134,7 +134,7 @@ for(const id in N){const n=N[id];const g=el('g',{class:'node',tabindex:0,role:'b
 const dot=el('circle',{r:7,fill:'#b8913a',opacity:0,style:'filter:drop-shadow(0 0 6px rgba(184,145,58,.9))'});
 const info=document.getElementById('info');
 function show(id){const n=N[id];info.innerHTML='';const a=document.createElement('div'),b=document.createElement('div');
- const k=document.createElement('p');k.className='k';k.textContent=(n.s||[]).join(' · ')||'Decision';const h=document.createElement('h2');h.textContent=n.t+(n.t2?' '+n.t2:'');const p=document.createElement('p');p.textContent=n.d;a.append(k,h,p);
+ const k=document.createElement('p');k.className='k';k.textContent=n.dia?'Decision':(n.s||[]).join(' · ');const h=document.createElement('h2');h.textContent=n.t+(n.t2?' '+n.t2:'');const p=document.createElement('p');p.textContent=n.d;a.append(k,h,p);
  const ul=document.createElement('ul');n.l.forEach(t=>{const li=document.createElement('li');li.textContent=t;ul.appendChild(li)});b.appendChild(ul);info.append(a,b)}
 show('dec');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
