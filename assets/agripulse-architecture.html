@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgriPulse architecture, animated</title>
+<meta name="claude:search" content="An interactive, animated system diagram of the AgriPulse agricultural intelligence platform. Press a scenario to watch a request travel from the user through the React frontend, Node and Express API, Python FastAPI reasoning layer, Supabase database and USDA and Open-Meteo data sources. Click any block to read what it does. Navy, gold and ivory flowchart with moving data packets.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:light-dark(#fbf8f2,#0c1428);--card:light-dark(#ffffff,#13203d);--ink:light-dark(#14223f,#efe4d0);--soft:light-dark(#4a5670,#b9b2a4);--hair:light-dark(#e3dccd,#2a3656);--gold:#b8913a;--gold2:light-dark(#8a6a24,#d9b867);--navy:light-dark(#14223f,#e9dcc0);--fill:light-dark(#f3eee3,#182748);--on:light-dark(#fff6df,#3a3320)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:0 auto;padding:28px clamp(16px,3vw,40px) 48px}
+h1{font:800 clamp(30px,4.4vw,50px)/1.05 "Inter Tight",sans-serif;letter-spacing:-.02em;margin:0 0 10px}
+.intro{color:var(--soft);max-width:68ch;margin:0 0 22px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--navy);background:transparent;color:var(--ink);cursor:pointer}
+button.on,button:hover{background:var(--navy);color:var(--bg)}
+button:focus-visible,g.node:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.ghost{border-color:var(--hair)}
+.stage{background:var(--card);border:1px solid var(--hair);overflow-x:auto}
+svg{display:block;width:100%;min-width:760px;height:auto}
+.cap{display:flex;gap:14px;align-items:center;padding:14px 18px;border:1px solid var(--hair);border-top:0;background:var(--card);min-height:64px}
+.num{flex:none;width:34px;height:34px;border-radius:50%;background:var(--gold);color:#14223f;font:700 15px "Inter Tight";display:grid;place-items:center}
+.dots{display:flex;gap:6px;margin-left:auto;flex:none}
+.dots i{width:9px;height:9px;border-radius:50%;background:var(--hair)}.dots i.d{background:var(--gold)}
+.info{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px;margin-top:22px;padding:22px;border:1px solid var(--hair);background:var(--card)}
+.info h2{font:700 24px/1.1 "Inter Tight";margin:0 0 6px}.info .k{color:var(--gold2);font:600 13px Inter;margin:0}
+.info ul{margin:0;padding-left:18px;color:var(--soft)}.info p{margin:0 0 8px}
+.note{font-size:13px;color:var(--soft);margin-top:14px}
+@media(max-width:700px){.info{grid-template-columns:1fr}}
+/* svg */
+.box{fill:var(--card);stroke:var(--navy);stroke-width:1.4}
+.sub{fill:var(--fill);stroke:var(--hair);stroke-width:1;transition:fill .3s,stroke .3s}
+.node{cursor:pointer}.node:hover .box{stroke:var(--gold);stroke-width:2.2}
+.t{font:700 15px "Inter Tight";fill:var(--ink)}.s{font:500 11.5px Inter;fill:var(--soft)}.i{font:500 11.5px Inter;fill:var(--ink)}
+.box.act{stroke:var(--gold);stroke-width:3;filter:drop-shadow(0 0 8px rgba(184,145,58,.55))}
+.sub.act{fill:var(--on);stroke:var(--gold);stroke-width:2}
+.wire{fill:none;stroke:var(--hair);stroke-width:2.2}
+.flow{fill:none;stroke:var(--gold);stroke-width:1.6;stroke-dasharray:3 9;opacity:.75;animation:run 1.4s linear infinite}
+.wire.hot{stroke:var(--gold);stroke-width:3}
+.lbl{font:600 10.5px Inter;fill:var(--gold2)}
+@keyframes run{to{stroke-dashoffset:-24}}
+@media(prefers-reduced-motion:reduce){.flow{animation:none}}
+html.embed body{background:transparent}html.embed main{padding:0}html.embed h1,html.embed .intro,html.embed .note{display:none}
+</style>
+<script>if(window.self!==window.top)document.documentElement.classList.add('embed')</script>
+</head>
+<body>
+<main>
+<h1>AgriPulse, one request at a time</h1>
+<p class="intro">How the platform turns a farmer's question into an answer: React frontend, Node and Express API, a Python reasoning layer on Llama 3, Supabase, and live USDA and Open-Meteo data. Pick a scenario to watch the data move, or click any block to see what it does.</p>
+<div class="bar" id="bar"></div>
+<div class="stage"><svg id="svg" viewBox="0 0 1000 650" role="img" aria-label="AgriPulse system architecture"></svg></div>
+<div class="cap"><span class="num" id="num">&bull;</span><span id="cap">Choose a scenario above.</span><span class="dots" id="dots"></span></div>
+<section class="info" id="info"></section>
+<p class="note">The Copilot question is a sample. Architecture follows the AgriPulse system diagram.</p>
+</main>
+<script>
+{
+const N={
+ user:{x:20,y:250,w:125,h:110,t:'User',s:['State · crop','acreage · stage'],d:'A farmer or analyst picks a state, a crop, acreage and growth stage, then explores the dashboard or asks the Copilot.',l:['Inputs: state, crop, acreage, growth stage']},
+ fe:{x:178,y:70,w:170,h:470,t:'Frontend',s:['React · TypeScript · Vite'],d:'The web app on Vercel. Every view reads from the same REST API.',l:['Map: React Simple Maps, Leaflet','Charts: Recharts','Dashboard: production, prices, weather, trade, risk','AI Analyst and Farmer Copilot','Deployed on Vercel'],
+  items:[['fe-map','Production map'],['fe-chart','Charts (Recharts)'],['fe-dash','Dashboard'],['fe-ai','AI Analyst'],['fe-cop','Farmer Copilot'],['fe-ver','Vercel deploy']]},
+ api:{x:390,y:40,w:330,h:280,t:'Backend API',s:['Node.js · Express · TypeScript'],d:'The core service. Requests are validated and secured, then routed through controllers and services to the modules that hold the business logic.',l:['Middleware: Zod validation, CORS, Helmet, rate limiting, body parser, Winston logger, error handler','Routes → controllers → services → repositories (Prisma ORM)','Core modules: commodity prices, crop production and livestock, weather, trade, risk scoring, crop cycle, Copilot context, users and chat']},
+ rsn:{x:390,y:360,w:330,h:180,t:'Reasoning',s:['Python · FastAPI'],d:'The AI layer. It packs the farm context, retrieves facts with predefined SQL, and lets Llama 3 reason over them within prompt rules and guardrails.',l:['Context: state, crop, acreage, growth stage','Retrieval: predefined queries via asyncpg, returned as structured JSON','Reasoning: Llama 3 with prompt engineering, rules and guardrails']},
+ resp:{x:390,y:578,w:330,h:56,t:'Structured response',s:[],d:'Every Copilot answer comes back in a fixed shape, so the frontend can show it consistently.',l:['Recommended action and reasoning','Expected impact and alternative action','Sources, citations, limitations','Confidence score']},
+ data:{x:768,y:40,w:212,h:210,t:'Data sources',s:['live public APIs'],d:'Public data the platform pulls in and stores.',l:['USDA NASS: production, prices, livestock, acreage, yield','USDA FAS GATS: import and export trade, HS codes','Open-Meteo: weather, forecasts, history'],
+  items:[['d-nass','USDA NASS'],['d-fas','USDA FAS GATS'],['d-om','Open-Meteo']]},
+ db:{x:768,y:290,w:212,h:250,t:'Database',s:['Supabase PostgreSQL'],d:'One Postgres database holds the cleaned data and the conversation history.',l:['Commodities; production and livestock','Prices and historical data','Weather context and trade data','Chat history and recommendations','Data source metadata'],
+  items:[['db-prod','Production & prices'],['db-wx','Weather & trade'],['db-chat','Chat & recommendations']]}
+};
+// sub-boxes inside api and rsn
+const SUBS=[['api-mw',402,88,306,34,'Middleware: Zod · CORS · Helmet · rate limit'],['api-rt',402,130,306,34,'Routes → Controllers → Services → Prisma'],
+ ['api-pr',402,180,72,56,'Prices'],['api-prod',480,180,72,56,'Production'],['api-wx',558,180,72,56,'Weather'],['api-tr',636,180,72,56,'Trade'],
+ ['api-risk',402,242,72,56,'Risk score'],['api-cyc',480,242,72,56,'Crop cycle'],['api-cop',558,242,72,56,'Copilot ctx'],['api-usr',636,242,72,56,'Users, chat'],
+ ['r-ctx',402,410,96,112,'Context'],['r-ret',508,410,96,112,'Retrieval'],['r-llm',614,410,94,112,'Llama 3']];
+const SUBL={'r-ctx':['state','crop','acreage','stage'],'r-ret':['predefined','SQL via','asyncpg','→ JSON'],'r-llm':['prompt rules','guardrails','reasoning','']};
+const E={
+ 'u-fe':[[145,305],[178,305]],
+ 'fe-api':[[348,180],[390,180]],
+ 'api-data':[[720,140],[768,140]],
+ 'api-db':[[720,300],[744,300],[744,340],[768,340]],
+ 'api-rsn':[[555,320],[555,360]],
+ 'rsn-db':[[720,470],[768,470]],
+ 'rsn-resp':[[555,540],[555,578]],
+ 'resp-fe':[[390,606],[263,606],[263,540]]
+};
+const LB={'fe-api':['REST',354,172],'rsn-db':['SQL',734,462],'api-data':['fetch',727,132]};
+const FLOWS={
+ map:{n:'Open the crop map',s:[
+  [null,['user'],'A farmer opens the national production explorer.'],
+  ['u-fe',['fe','fe-map'],'The map view asks the API for each state’s leading crop.'],
+  ['fe-api',['api','api-mw'],'The request is validated with Zod and passes CORS, Helmet and rate limiting.'],
+  [null,['api','api-rt','api-prod'],'Routes, controllers and services hand it to the crop production module.'],
+  ['api-db',['db','db-prod'],'Stored production figures are read through Prisma from Supabase.'],
+  ['api-db<',['api','api-prod'],'Any missing figures are flagged for a live fetch.'],
+  ['api-data',['data','d-nass'],'Fresh numbers come from USDA NASS Quick Stats.'],
+  ['api-data<',['api','api-prod'],'The module merges and ranks crops for every state.'],
+  ['fe-api<',['fe','fe-map'],'Each state is coloured by its leading crop, with detail for the one selected.']]},
+ cop:{n:'Ask the Farmer Copilot',s:[
+  [null,['user'],'“Should I sell my Iowa corn now or store it?”'],
+  ['u-fe',['fe','fe-cop'],'The Copilot chat sends the question with state, crop, acreage and stage.'],
+  ['fe-api',['api','api-mw','api-cop'],'The API checks the request and the Copilot context builder assembles the farm profile.'],
+  ['api-rsn',['rsn','r-ctx'],'FastAPI receives the context as structured input.'],
+  [null,['rsn','r-ret'],'Retrieval picks the predefined SQL queries that fit the question.'],
+  ['rsn-db',['db','db-prod','db-wx'],'asyncpg pulls prices, production, weather and trade for Iowa corn.'],
+  ['rsn-db<',['rsn','r-ret'],'Results come back as compact, structured JSON.'],
+  [null,['rsn','r-llm'],'Llama 3 reasons over that context, inside prompt rules and guardrails.'],
+  ['rsn-resp',['resp'],'Out comes a fixed shape: action, reasoning, impact, alternatives, sources, confidence.'],
+  ['resp-fe',['fe','fe-cop'],'The answer appears in the chat, and the exchange is saved to chat history.']]},
+ risk:{n:'Check weather risk',s:[
+  [null,['user'],'An analyst opens the dashboard for a state and crop.'],
+  ['u-fe',['fe','fe-dash'],'The dashboard asks for weather and a risk score.'],
+  ['fe-api',['api','api-mw','api-wx'],'The weather module takes the request.'],
+  ['api-data',['data','d-om'],'Forecasts and history come from Open-Meteo.'],
+  ['api-data<',['api','api-wx','api-risk'],'The risk scoring engine combines weather with the crop cycle.'],
+  ['api-db',['db','db-wx'],'The weather context is stored for the Copilot to use later.'],
+  ['fe-api<',['fe','fe-chart'],'Recharts draws the forecast and the risk score.']]}
+};
+const ns='http://www.w3.org/2000/svg',svg=document.getElementById('svg');
+const el=(t,a,p=svg)=>{const e=document.createElementNS(ns,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
+const pd=pts=>'M'+pts.map(p=>p.join(',')).join(' L');
+const paths={};
+for(const id in E){const d=pd(E[id]);paths[id]=el('path',{d,class:'wire'});el('path',{d,class:'flow'})}
+for(const id in LB){const [t,x,y]=LB[id];el('text',{x,y,class:'lbl'}).textContent=t}
+const R={};
+for(const id in N){const n=N[id];const g=el('g',{class:'node',tabindex:0,role:'button','aria-label':n.t});g.dataset.id=id;
+ R[id]=el('rect',{x:n.x,y:n.y,width:n.w,height:n.h,rx:12,class:'box'},g);
+ const tx=n.x+14;let ty=n.y+(id==='resp'?34:26);
+ el('text',{x:tx,y:ty,class:'t'},g).textContent=n.t;
+ n.s.forEach((s,i)=>{el('text',{x:tx,y:ty+17+i*14,class:'s'},g).textContent=s});
+ if(n.items){const top=n.y+26+17+n.s.length*14+6,gap=8,h=Math.min(48,(n.y+n.h-12-top-gap*(n.items.length-1))/n.items.length);
+  n.items.forEach(([sid,lab],i)=>{const y=top+i*(h+gap);R[sid]=el('rect',{x:n.x+12,y,width:n.w-24,height:h,rx:8,class:'sub'},g);el('text',{x:n.x+24,y:y+h/2+4,class:'i'},g).textContent=lab})}
+ g.addEventListener('click',()=>show(id));g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show(id)}});
+}
+for(const [sid,x,y,w,h,lab] of SUBS){const g=svg.querySelector(`g[data-id="${sid.startsWith('r-')?'rsn':'api'}"]`);
+ R[sid]=el('rect',{x,y,width:w,height:h,rx:8,class:'sub'},g);
+ if(SUBL[sid]){el('text',{x:x+10,y:y+20,class:'t','font-size':13,style:'font-size:13px'},g).textContent=lab;SUBL[sid].forEach((l,i)=>{el('text',{x:x+10,y:y+40+i*15,class:'s'},g).textContent=l})}
+ else if(h>40){el('text',{x:x+w/2,y:y+h/2+4,class:'i','text-anchor':'middle'},g).textContent=lab}
+ else el('text',{x:x+10,y:y+h/2+4,class:'i'},g).textContent=lab}
+el('line',{x1:498,y1:466,x2:508,y2:466,class:'wire'},R['r-ctx'].parentNode);el('line',{x1:604,y1:466,x2:614,y2:466,class:'wire'},R['r-ctx'].parentNode);
+const dot=el('circle',{r:7,fill:'#b8913a',opacity:0,style:'filter:drop-shadow(0 0 6px rgba(184,145,58,.9))'});
+// info panel
+const info=document.getElementById('info');
+function show(id){const n=N[id];info.innerHTML='';const a=document.createElement('div'),b=document.createElement('div');
+ const k=document.createElement('p');k.className='k';k.textContent=n.s.join(' ')||'Output';const h=document.createElement('h2');h.textContent=n.t;const p=document.createElement('p');p.textContent=n.d;a.append(k,h,p);
+ const ul=document.createElement('ul');n.l.forEach(t=>{const li=document.createElement('li');li.textContent=t;ul.appendChild(li)});b.appendChild(ul);info.append(a,b)}
+show('rsn');
+// playback
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cap=document.getElementById('cap'),num=document.getElementById('num'),dots=document.getElementById('dots');
+let run=0;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function clear(){Object.values(R).forEach(r=>r.classList.remove('act'));Object.values(paths).forEach(p=>p.classList.remove('hot'))}
+function travel(id,rev,token){return new Promise(res=>{const p=paths[id],L=p.getTotalLength(),T=reduce?1:Math.max(500,L*9);p.classList.add('hot');dot.setAttribute('opacity',1);const t0=performance.now();
+ const f=now=>{if(token!==run)return res();const k=Math.min(1,(now-t0)/T),q=k<.5?2*k*k:1-((-2*k+2)**2)/2,pt=p.getPointAtLength((rev?1-q:q)*L);dot.setAttribute('cx',pt.x);dot.setAttribute('cy',pt.y);k<1?requestAnimationFrame(f):res()};requestAnimationFrame(f)})}
+async function play(key){const token=++run,F=FLOWS[key];
+ document.querySelectorAll('#bar button[data-k]').forEach(b=>b.classList.toggle('on',b.dataset.k===key));
+ dots.innerHTML=F.s.map(()=>'<i></i>').join('');clear();
+ for(let i=0;i<F.s.length;i++){const [e,at,t]=F.s[i];
+  if(e){Object.values(paths).forEach(p=>p.classList.remove('hot'));await travel(e.replace('<',''),e.endsWith('<'),token)}
+  if(token!==run)return;
+  Object.values(R).forEach(r=>r.classList.remove('act'));at.forEach(a=>R[a].classList.add('act'));
+  num.textContent=i+1;cap.textContent=t;dots.children[i].className='d';show(at[0].includes('-')?(at[0].startsWith('r-')?'rsn':at[0].split('-')[0]==='d'?'data':at[0].split('-')[0]):at[0]);
+  await sleep(1700);if(token!==run)return}
+ dot.setAttribute('opacity',0);document.querySelectorAll('#bar button[data-k]').forEach(b=>b.classList.remove('on'))}
+const bar=document.getElementById('bar');
+for(const k in FLOWS){const b=document.createElement('button');b.dataset.k=k;b.textContent='▶ '+FLOWS[k].n;b.addEventListener('click',()=>play(k));bar.appendChild(b)}
+const st=document.createElement('button');st.className='ghost';st.textContent='Reset';st.addEventListener('click',()=>{run++;clear();dot.setAttribute('opacity',0);cap.textContent='Choose a scenario above.';num.innerHTML='&bull;';dots.innerHTML='';document.querySelectorAll('#bar button').forEach(b=>b.classList.remove('on'))});bar.appendChild(st);
+const emb=document.documentElement.classList.contains('embed');
+if(emb){const post=()=>parent.postMessage({apH:document.documentElement.scrollHeight},'*');const ro=new ResizeObserver(post);ro.observe(document.body);post();
+ if(!reduce){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();play('cop')}},{threshold:.3});io.observe(svg)}}
+else if(!reduce)setTimeout(()=>play('cop'),900);
+}
+</script>
+</body>
+</html>

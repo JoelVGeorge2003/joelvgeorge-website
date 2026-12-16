@@ -476,3 +476,7 @@ main > section:first-child { border-top: 0; }
 /* AgriPulse: two images in one row, equal height, full width (Joel, Dec 16) */
 .gallery.agri-stack { grid-template-columns: minmax(0, 1.97fr) minmax(0, 1.5fr); gap: 16px; max-width: none; align-items: start; }
 @media (max-width: 760px) { .gallery.agri-stack { grid-template-columns: 1fr; } }
+
+/* AgriPulse interactive architecture embed (Joel, Dec 16) */
+.ap-live { margin-top: 40px; }
+.ap-embed { display: block; width: 100%; height: 820px; border: 0; background: transparent; }

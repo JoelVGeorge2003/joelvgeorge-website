@@ -61,3 +61,9 @@ document.querySelectorAll('.video[data-yt]').forEach(v => v.addEventListener('cl
   const f = v.querySelector('.video-frame');
   f.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.dataset.yt)}?autoplay=1&rel=0" title="${v.querySelector('.video-title').textContent.replace(/"/g,'&quot;')}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
 }));
+
+// Auto-size the AgriPulse interactive architecture iframe
+window.addEventListener('message', e => {
+  const f = document.querySelector('iframe.ap-embed');
+  if (f && e.source === f.contentWindow && e.data && typeof e.data.apH === 'number') f.style.height = Math.ceil(e.data.apH) + 'px';
+});
