@@ -507,3 +507,8 @@ main > section:first-child { border-top: 0; }
 .cm-proto figcaption { font-size: 13px; color: var(--muted); padding-top: 10px; min-height: 3.2em; }
 .cm-row .cm-layout figcaption { min-height: 3.2em; }
 @media (max-width: 860px) { .cm-proto img { flex: none; aspect-ratio: 4/3; } }
+
+/* CropMinder: whole prototype photo, heights matched to diagram (Joel, Dec 17) */
+.cm-row { grid-template-columns: minmax(0, 1.057fr) minmax(0, 0.856fr); align-items: stretch; }
+.cm-row .cm-layout img, .cm-proto img { flex: none; height: auto; aspect-ratio: auto; object-fit: contain; }
+@media (max-width: 860px) { .cm-proto img { aspect-ratio: auto; } }
