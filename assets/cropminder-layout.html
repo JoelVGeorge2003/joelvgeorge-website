@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CropMinder system layout, animated</title>
+<meta name="claude:search" content="An interactive, animated version of the CropMinder Mark II system layout drawing. Scenarios light up the two arm workspaces, send data from the end-effector cameras to the Raspberry Pi and on to each arm's Arduino and PCA9685, slide the rover forward by one arm workspace, and trace the coordinate frames. Click any labelled part for details. Technical line drawing with navy, gold and ivory accents.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fbf8f2;--card:#fff;--ink:#14223f;--soft:#4a5670;--hair:#e3dccd;--gold:#b8913a;--gold2:#8a6a24;--navy:#14223f;--on:#fff6df}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:0 auto;padding:28px clamp(16px,3vw,40px) 48px}
+h1{font:800 clamp(26px,3.6vw,42px)/1.05 "Inter Tight",sans-serif;letter-spacing:-.02em;margin:0 0 10px}
+.intro{color:var(--soft);max-width:70ch;margin:0 0 20px;font-size:15px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--navy);background:transparent;color:var(--ink);cursor:pointer}
+button.on,button:hover{background:var(--navy);color:var(--bg)}
+button:focus-visible,.hs:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.ghost{border-color:var(--hair)}
+.grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;align-items:start}
+.stage{background:var(--card);border:1px solid var(--hair);padding:10px;overflow:hidden}
+svg{display:block;width:100%;height:auto}
+.cap{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;padding:18px;border:1px solid var(--hair);background:var(--card)}
+.num{flex:none;width:34px;height:34px;border-radius:50%;background:var(--gold);color:#14223f;font:700 15px "Inter Tight";display:grid;place-items:center}
+#cap{flex:1;min-width:12ch}
+.dots{display:flex;gap:6px;width:100%;flex-wrap:wrap}.dots i{width:9px;height:9px;border-radius:50%;background:var(--hair)}.dots i.d{background:var(--gold)}
+.info{margin-top:16px;padding:18px;border:1px solid var(--hair);background:var(--card);font-size:15px}
+.info h2{font:700 21px/1.1 "Inter Tight";margin:0 0 8px}.info .k{color:var(--gold2);font:600 13px Inter;margin:0}.info p{margin:0 0 8px}.info ul{margin:0;padding-left:18px;color:var(--soft)}
+.note{font-size:13px;color:var(--soft);margin-top:14px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+/* overlay */
+.hs{fill:rgba(184,145,58,0);stroke:rgba(184,145,58,0);stroke-width:5;cursor:pointer;transition:fill .3s,stroke .3s}
+.hs:hover{stroke:rgba(184,145,58,.8)}
+.hs.act{fill:rgba(255,214,120,.12);stroke:#b8913a;stroke-width:7;filter:drop-shadow(0 0 10px rgba(184,145,58,.8))}
+.ws{fill:none;stroke:#b8913a;stroke-width:0;opacity:0;transition:opacity .4s}
+.ws.act{opacity:1;stroke-width:8;animation:breathe 1.6s ease-in-out infinite}
+.ws.red.act{stroke:#b3412b}
+.wire{fill:none;stroke:#b8913a;stroke-width:5;stroke-dasharray:4 14;opacity:0;transition:opacity .3s}
+.wire.hot{opacity:.95;animation:run 1s linear infinite}
+.dx{fill:none;stroke:#b8913a;stroke-width:9;opacity:0}.dx.act{opacity:1}
+.frame{opacity:0;transition:opacity .4s}.frame.act{opacity:1}
+@keyframes run{to{stroke-dashoffset:-36}}
+@keyframes breathe{50%{stroke-width:14;opacity:.7}}
+@keyframes ping{0%{r:14;opacity:1}100%{r:70;opacity:0}}
+.ping{fill:none;stroke:#b8913a;stroke-width:5;animation:ping 1.4s ease-out infinite}
+@media(prefers-reduced-motion:reduce){.wire.hot,.ws.act,.ping{animation:none}}
+html.embed body{background:transparent}html.embed main{padding:0;max-width:none}html.embed h1,html.embed .intro,html.embed .note{display:none}
+.proto{display:none}html.embed .proto{display:block;margin:16px 0 0;border:1px solid var(--hair);background:var(--card);padding:12px}html.embed .proto img{display:block;width:100%;height:auto}.proto figcaption{font-size:13px;color:var(--soft);padding-top:8px}
+</style>
+<script>if(window.self!==window.top)document.documentElement.classList.add('embed')</script>
+</head>
+<body>
+<main>
+<h1>CropMinder Mark II, part by part</h1>
+<p class="intro">The labelled layout of the rover, brought to life. Pick a scenario to watch data, motion and frames move through the machine, or click any labelled part.</p>
+<div class="bar" id="bar"></div>
+<div class="grid">
+ <div class="stage"><svg id="svg" viewBox="0 0 1472 1392" role="img" aria-label="CropMinder Mark II system layout">
+  <g id="rig"><image href="img/cm-layout.jpg" x="0" y="0" width="1472" height="1392"/><g id="ov"></g></g>
+  <g id="fixed"></g>
+ </svg></div>
+ <div>
+  <div class="cap"><span class="num" id="num">&bull;</span><span id="cap">Choose a scenario above.</span><span class="dots" id="dots"></span></div>
+  <section class="info" id="info"></section>
+  <figure class="proto"><img src="img/cm-6.jpg" alt="CropMinder Mark II prototype" loading="lazy"><figcaption>CropMinder Mark II, the built prototype</figcaption></figure>
+ </div>
+</div>
+<p class="note">Built on the CropMinder Mark II layout drawing.</p>
+</main>
+<script>
+{
+const ns='http://www.w3.org/2000/svg',ov=document.getElementById('ov'),fixed=document.getElementById('fixed'),rig=document.getElementById('rig');
+const el=(t,a,p=ov)=>{const e=document.createElementNS(ns,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
+const H={
+ camL:{r:[58,200,306,218],t:'End-effector camera, arm 2',k:'Perception',d:'A camera on the left arm\u2019s end-effector. Its view shows ripe strawberries boxed by the detector.',l:['Moves with the arm, close to the fruit','Feeds detections to central compute']},
+ camR:{r:[1205,200,259,218],t:'End-effector camera, arm 1',k:'Perception',d:'The right arm\u2019s camera. Each detection carries a distance estimate, such as 13.57 cm and 25.00 cm.',l:['Detection with per-fruit distance','Feeds central compute']},
+ ard2:{r:[390,940,172,58],t:'Arduino Uno + PCA9685 (arm 2)',k:'Arm controller',d:'Turns joint commands into servo signals for the left arm through a PCA9685 PWM driver.',l:['Arduino Uno','PCA9685 16-channel PWM driver','Drives arm 2\u2019s six joints']},
+ ard1:{r:[1063,940,172,58],t:'Arduino Uno + PCA9685 (arm 1)',k:'Arm controller',d:'The same controller pair for the right arm.',l:['Arduino Uno','PCA9685 PWM driver','Drives arm 1\u2019s six joints']},
+ rpi:{r:[770,1024,174,58],t:'Central compute: Raspberry Pi',k:'Compute',d:'The rover\u2019s brain. It receives both camera streams, decides which arm can reach a target, and sends joint commands to each arm\u2019s Arduino.',l:['Receives cam_1 and cam_2','Coordinates both arms and the base']},
+ bat1:{r:[338,1027,107,58],t:'Battery 1, 16S2P',k:'Power',d:'The main 16S2P lithium-ion pack, built from cells weighed and matched before assembly.',l:['16 cells in series, 2 in parallel']},
+ bat2:{r:[443,1027,101,58],t:'Battery 2, for the arms',k:'Power',d:'A separate pack dedicated to the two arms, so servo current spikes stay off the main supply.',l:['Dedicated arm supply']},
+ solar:{r:[66,1002,186,62],t:'Solar panel',k:'Power',d:'A solar panel at the rear of the rover.',l:['Mounted on the rear of the chassis']},
+ glob:{r:[700,790,190,230],t:'Global frame',k:'Coordinates',d:'The rover\u2019s base frame. Each arm base and end-effector frame is expressed relative to it.',l:['Origin on the chassis','Parent of both arm base frames']},
+ wsL:{e:[412,675,318,510],t:'Arm 2 workspace',k:'Reach',d:'The non-collapsible workspace of the left 6-DOF arm: every point it can reach with X, Y, Z, yaw, pitch and roll control.',l:['6-DOF: X, Y, Z, yaw, pitch, roll','Fixed reach, so the base must move to cover a row']},
+ wsR:{e:[1158,675,310,510],t:'Arm 1 workspace',k:'Reach',d:'The right arm\u2019s workspace. Together the two workspaces cover one arm-length strip of the row at a time.',l:['6-DOF: X, Y, Z, yaw, pitch, roll']},
+ dx:{r:[722,1300,586,72],t:'\u0394x, the arm workspace',k:'Motion',d:'When neither arm can reach a strawberry, the base advances by \u0394x, one arm\u2019s workspace length, and scans again, so no plant is skipped.',l:['\u0394x = workspace length of one arm','Base stops fully before the next scan']},
+ straw:{r:[20,1120,1440,34],t:'Expected strawberry height',k:'Field',d:'The height band where fruit hangs. Both workspaces are placed to sweep through it.',l:['Sets arm and chassis geometry']}
+};
+const R={};
+// workspace glow ellipses (under hotspots)
+const WS={wsL:el('ellipse',{cx:412,cy:675,rx:318,ry:510,class:'ws'}),wsR:el('ellipse',{cx:1158,cy:675,rx:310,ry:510,class:'ws'})};
+// wires
+const W={
+ cL:[[455,150],[455,560],[470,880],[560,1000],[770,1052]],
+ cR:[[1115,150],[1115,560],[1100,880],[1000,1000],[944,1052]],
+ r1:[[944,1046],[1063,985]],
+ r2:[[770,1046],[562,985]],
+ a1:[[1148,940],[1130,800],[1115,560],[1115,170]],
+ a2:[[476,940],[470,800],[455,560],[455,170]],
+ sol:[[160,1056],[338,1056]],
+ b2:[[493,1027],[476,998]],
+ f1:[[790,905],[1236,800]],f2:[[1236,800],[1193,125]],f3:[[790,905],[350,800]],f4:[[350,800],[530,125]]
+};
+const P={};const pd=pts=>'M'+pts.map(p=>p.join(',')).join(' L');
+for(const k in W)P[k]=el('path',{d:pd(W[k]),class:'wire'});
+const DX=el('path',{d:'M735,1312 L1295,1312',class:'dx'});
+for(const id in H){const h=H[id];let s;
+ if(h.e){s=el('ellipse',{cx:h.e[0],cy:h.e[1],rx:h.e[2],ry:h.e[3],class:'hs',style:'fill:transparent'});ov.insertBefore(s,ov.firstChild)}
+ else s=el('rect',{x:h.r[0],y:h.r[1],width:h.r[2],height:h.r[3],rx:8,class:'hs'});
+ s.setAttribute('tabindex',0);s.setAttribute('role','button');s.setAttribute('aria-label',h.t);
+ s.addEventListener('click',e=>{e.stopPropagation();show(id)});s.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show(id)}});R[id]=s}
+// keep the camera/box hotspots above ellipses
+const dot=el('circle',{r:13,fill:'#b8913a',opacity:0,style:'filter:drop-shadow(0 0 10px rgba(184,145,58,1))'});
+const ping=el('circle',{r:14,class:'ping',style:'display:none'});
+const info=document.getElementById('info');
+function show(id){const h=H[id];info.innerHTML='';const k=document.createElement('p');k.className='k';k.textContent=h.k;const t=document.createElement('h2');t.textContent=h.t;const p=document.createElement('p');p.textContent=h.d;const ul=document.createElement('ul');h.l.forEach(x=>{const li=document.createElement('li');li.textContent=x;ul.appendChild(li)});info.append(k,t,p,ul)}
+show('rpi');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cap=document.getElementById('cap'),num=document.getElementById('num'),dots=document.getElementById('dots');
+let run=0;const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function clear(){Object.values(R).forEach(r=>r.classList.remove('act'));Object.values(P).forEach(p=>p.classList.remove('hot'));Object.values(WS).forEach(w=>w.classList.remove('act','red'));DX.classList.remove('act');ping.style.display='none'}
+function travel(ids,token){return Promise.all(ids.map(id=>new Promise(res=>{const p=P[id],L=p.getTotalLength(),T=reduce?1:Math.min(1600,Math.max(600,L*1.6));p.classList.add('hot');const d=id===ids[0]?dot:dot.cloneNode();if(d!==dot)ov.appendChild(d);d.setAttribute('opacity',1);const t0=performance.now();
+ const f=now=>{if(token!==run){if(d!==dot)d.remove();return res()}const k=Math.min(1,(now-t0)/T),q=k<.5?2*k*k:1-((-2*k+2)**2)/2,pt=p.getPointAtLength(q*L);d.setAttribute('cx',pt.x);d.setAttribute('cy',pt.y);if(k<1)requestAnimationFrame(f);else{if(d!==dot)d.remove();res()}};requestAnimationFrame(f)})))}
+function slide(token){return new Promise(res=>{const T=reduce?1:1800,t0=performance.now();const f=now=>{if(token!==run)return res();const k=Math.min(1,(now-t0)/T),q=k<.5?2*k*k:1-((-2*k+2)**2)/2,x=-140*Math.sin(q*Math.PI);rig.setAttribute('transform',`translate(${x},0)`);k<1?requestAnimationFrame(f):(rig.removeAttribute('transform'),res())};requestAnimationFrame(f)})}
+const FLOWS={
+ pick:{n:'Detect and pick',s:[
+  [null,['camL','camR'],{},'Both end-effector cameras look at the plants. The detector boxes each ripe strawberry.'],
+  [['cL','cR'],['rpi'],{},'Both camera streams reach the Raspberry Pi, the central compute.'],
+  [null,['camR','wsR'],{ws:['wsR']},'A ripe strawberry 13.57 cm away sits inside arm 1\u2019s workspace.'],
+  [['r1'],['ard1'],{},'The Pi sends joint commands to arm 1\u2019s Arduino Uno and PCA9685.'],
+  [['a1'],['wsR'],{ws:['wsR'],ping:[1115,150]},'Six servos move arm 1 to the fruit: approach, grasp, retract.'],
+  [null,['rpi'],{},'Harvest done. The Pi triggers the next dual-arm scan.']]},
+ move:{n:'Nothing in reach',s:[
+  [null,['camL','camR'],{},'Both cameras scan the plants in front of the rover.'],
+  [['cL','cR'],['rpi'],{},'The Pi checks every detection against both workspaces.'],
+  [null,['wsL','wsR'],{ws:['wsL','wsR'],red:1},'No strawberry lies inside either workspace.'],
+  [null,['dx'],{dx:1},'The base gets a goal \u0394x ahead: one arm\u2019s workspace length.'],
+  ['slide',['dx'],{dx:1},'The rover advances \u0394x and comes to a full stop.'],
+  [null,['camL','camR'],{},'New plants are in view. The scan starts again.']]},
+ frames:{n:'Trace the frames',s:[
+  [null,['glob'],{ping:[790,905]},'Everything starts at the global frame on the chassis.'],
+  [['f1','f3'],['glob'],{ping:[350,800]},'Fixed transforms place each arm\u2019s base frame relative to it.'],
+  [['f2','f4'],['camL','camR'],{ping:[530,125]},'Each arm\u2019s joints carry the frame up to its end-effector and camera.'],
+  [null,['wsL','wsR'],{ws:['wsL','wsR']},'So a strawberry seen by a camera can be placed in the rover\u2019s frame and checked against both workspaces.']]},
+ power:{n:'Power and control',s:[
+  [['sol'],['solar','bat1'],{},'The solar panel sits at the rear, beside the 16S2P main pack.'],
+  [['b2'],['bat2','ard2'],{},'A second pack is dedicated to the arms.'],
+  [['r1','r2'],['rpi','ard1','ard2'],{},'The Raspberry Pi commands one Arduino and PCA9685 per arm.'],
+  [['a1','a2'],['wsL','wsR'],{ws:['wsL','wsR']},'Each controller drives its arm\u2019s six joints.']]}
+};
+async function play(key){const token=++run,F=FLOWS[key];
+ document.querySelectorAll('#bar button[data-k]').forEach(b=>b.classList.toggle('on',b.dataset.k===key));
+ dots.innerHTML=F.s.map(()=>'<i></i>').join('');clear();rig.removeAttribute('transform');
+ for(let i=0;i<F.s.length;i++){const [e,at,o,t]=F.s[i];
+  Object.values(P).forEach(p=>p.classList.remove('hot'));
+  Object.values(R).forEach(r=>r.classList.remove('act'));Object.values(WS).forEach(w=>w.classList.remove('act','red'));DX.classList.toggle('act',!!o.dx);
+  num.textContent=i+1;cap.textContent=t;dots.children[i].className='d';
+  at.forEach(a=>{if(WS[a]){WS[a].classList.add('act');if(o.red)WS[a].classList.add('red')}else R[a].classList.add('act')});
+  (o.ws||[]).forEach(w=>{WS[w].classList.add('act');if(o.red)WS[w].classList.add('red')});
+  if(o.ping){ping.setAttribute('cx',o.ping[0]);ping.setAttribute('cy',o.ping[1]);ping.style.display=''}else ping.style.display='none';
+  show(at[0]);
+  if(e==='slide')await slide(token);else if(e)await travel(e,token);
+  if(token!==run)return;dot.setAttribute('opacity',0);
+  await sleep(1700);if(token!==run)return}
+ clear();document.querySelectorAll('#bar button').forEach(b=>b.classList.remove('on'))}
+const bar=document.getElementById('bar');
+for(const k in FLOWS){const b=document.createElement('button');b.dataset.k=k;b.textContent='\u25B6 '+FLOWS[k].n;b.addEventListener('click',()=>play(k));bar.appendChild(b)}
+const st=document.createElement('button');st.className='ghost';st.textContent='Reset';st.addEventListener('click',()=>{run++;clear();dot.setAttribute('opacity',0);rig.removeAttribute('transform');cap.textContent='Choose a scenario above.';num.innerHTML='&bull;';dots.innerHTML='';document.querySelectorAll('#bar button').forEach(b=>b.classList.remove('on'))});bar.appendChild(st);
+const emb=document.documentElement.classList.contains('embed');
+if(emb){const mn=document.querySelector('main'),post=()=>parent.postMessage({lyH:Math.ceil(mn.getBoundingClientRect().height)+4},'*');const ro=new ResizeObserver(post);ro.observe(mn);post();
+ if(!reduce){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();play('pick')}},{threshold:.3});io.observe(document.getElementById('svg'))}}
+else if(!reduce)setTimeout(()=>play('pick'),900);
+}
+</script>
+</body>
+</html>

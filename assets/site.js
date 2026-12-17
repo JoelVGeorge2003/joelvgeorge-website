@@ -73,3 +73,9 @@ window.addEventListener('message', e => {
   const f = document.querySelector('iframe.cm-embed');
   if (f && e.source === f.contentWindow && e.data && typeof e.data.cmH === 'number') f.style.height = Math.ceil(e.data.cmH) + 'px';
 });
+
+// Auto-size the CropMinder system layout iframe
+window.addEventListener('message', e => {
+  const f = document.querySelector('iframe.ly-embed');
+  if (f && e.source === f.contentWindow && e.data && typeof e.data.lyH === 'number') f.style.height = Math.ceil(e.data.lyH) + 'px';
+});

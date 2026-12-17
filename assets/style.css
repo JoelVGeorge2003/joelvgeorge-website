@@ -512,3 +512,7 @@ main > section:first-child { border-top: 0; }
 .cm-row { grid-template-columns: minmax(0, 1.057fr) minmax(0, 0.856fr); align-items: stretch; }
 .cm-row .cm-layout img, .cm-proto img { flex: none; height: auto; aspect-ratio: auto; object-fit: contain; }
 @media (max-width: 860px) { .cm-proto img { aspect-ratio: auto; } }
+
+/* CropMinder animated system layout (Joel, Dec 17) */
+.ly-live { margin-top: 48px; }
+.ly-embed { display: block; width: 100%; height: 900px; border: 0; background: transparent; }
