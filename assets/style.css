@@ -497,3 +497,13 @@ main > section:first-child { border-top: 0; }
 .cm-side img { flex: 1 1 0; min-height: 0; width: 100%; object-fit: cover; cursor: zoom-in; background: var(--bg-2); }
 .cm-side figcaption { font-size: 13px; color: var(--muted); padding: 8px 2px 10px; }
 @media (max-width: 860px) { .cm-row { grid-template-columns: 1fr; } .cm-side { grid-template-rows: auto; } .cm-side img { flex: none; aspect-ratio: 4/3; } }
+
+/* CropMinder: diagram left, prototype right, captions level (Joel, Dec 17) */
+.cm-row { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); }
+.cm-row .cm-layout { display: flex; flex-direction: column; }
+.cm-row .cm-layout img { flex: 1 1 auto; object-fit: contain; }
+.cm-proto { margin: 0; display: flex; flex-direction: column; border: 1px solid var(--hair); background: #fff; padding: clamp(8px, 2vw, 20px); }
+.cm-proto img { flex: 1 1 0; min-height: 0; width: 100%; object-fit: cover; cursor: zoom-in; }
+.cm-proto figcaption { font-size: 13px; color: var(--muted); padding-top: 10px; min-height: 3.2em; }
+.cm-row .cm-layout figcaption { min-height: 3.2em; }
+@media (max-width: 860px) { .cm-proto img { flex: none; aspect-ratio: 4/3; } }
