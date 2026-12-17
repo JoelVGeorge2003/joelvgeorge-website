@@ -11,7 +11,7 @@ const box = document.createElement('div');
 box.className = 'lightbox';
 box.innerHTML = '<img alt="">';
 document.body.appendChild(box);
-document.querySelectorAll('.gallery img, .hero-fig img, .press-card img, .inline-fig img, .award-callout img, .sw-stack img').forEach(img => {
+document.querySelectorAll('.gallery img, .hero-fig img, .press-card img, .inline-fig img, .award-callout img, .sw-stack img, .cm-layout img').forEach(img => {
   img.addEventListener('click', () => {
     box.querySelector('img').src = img.src;
     box.querySelector('img').alt = img.alt;
