@@ -526,3 +526,8 @@ main > section:first-child { border-top: 0; }
 .cm-team-side figure { margin: 0; display: flex; flex-direction: column; min-height: 0; }
 .cm-team-side img { flex: 1 1 0; min-height: 0; width: 100%; object-fit: cover; cursor: zoom-in; }
 @media (max-width: 760px) { .cm-team { grid-template-columns: 1fr; } .cm-team-side img { flex: none; aspect-ratio: 4/3; } }
+
+/* CropMinder team row: smaller card, three across (Joel, Dec 21) */
+.cm-team { grid-template-columns: minmax(0, 1.15fr) minmax(0, 2fr); }
+.cm-team-side { grid-template-rows: none; grid-template-columns: 1fr 1fr; }
+@media (max-width: 760px) { .cm-team { grid-template-columns: 1fr; } .cm-team-side { grid-template-columns: 1fr; } }
