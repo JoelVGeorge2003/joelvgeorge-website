@@ -109,17 +109,23 @@
         <p class="label signal">Motion planning &middot; Nuclear inspection</p>
         <div class="project-head"><h2>Dose-aware RRT* path planning for a UUV in nuclear spent-fuel and reactor pools</h2><span class="status">Research</span></div>
         <div class="case">
-          <div class="prose"><p>A path planner for an autonomous underwater vehicle that can inspect nuclear reactor and spent-fuel pools while keeping clear of dangerous radiation and heat.</p>
+          <div class="prose"><p>A path planner for an underwater vehicle that inspects nuclear reactor and spent-fuel pools. The goal is to reach the inspection point while reducing the radiation dose the vehicle takes on the way.</p>
+<h3>The digital twin</h3>
+<p>The environment is a digital twin of a real boiling water reactor (BWR) reactor pool and spent-fuel pool. It is modelled as the pools are during fueling, with no shutters between them, so the vehicle can travel from one pool to the other through the open canal.</p>
+<figure class="inline-fig" style="max-width:520px"><img src="../assets/img/research-reactor-pool.jpg" alt="View through a blue-lit service pool and an open gate into a research reactor pool" loading="lazy"><figcaption>A similar reactor model, shown for reference only: the JRTR research reactor in Jordan. Photo: <a href="https://www.iaea.org/bulletin/safety-from-start-to-finish" target="_blank" rel="noopener">IAEA</a></figcaption></figure>
+<h3>Why RRT*</h3>
+<p>I picked RRT* for the way it represents space. It samples the open water directly in 3D and grows a tree through it, so one planner covers both wide pools and the narrow canal between them. As the tree grows, it rewires itself towards shorter paths.</p>
+<h3>How it works</h3>
 <ul>
-<li>Generated realistic radiation and temperature maps of the pool with <strong>OpenMC</strong> simulations.</li>
-<li>Converted the simulation output into a 3D point cloud in ROS 2 / RViz, creating a virtual inspection environment.</li>
-<li>Simulated a URDF-based robot in ROS 2 and tracked its motion through the mapped radiation field.</li>
-<li>Applied a dose- and temperature-aware RRT* to plan safe, near-optimal inspection paths.</li>
+<li>Generated radiation and temperature maps of the pools with <strong>OpenMC</strong> simulations and loaded them into ROS 2 / RViz as a 3D point cloud.</li>
+<li>Split the cloud into 20 cm voxels and blocked every voxel above a set dose limit or 55&nbsp;&deg;C.</li>
+<li>Ran RRT* through the remaining water, so each path is kept short without entering a blocked zone.</li>
+<li>Tested the motion planning with a vehicle model (URDF) from the open-source <strong>Stonefish</strong> marine robotics simulator.</li>
 </ul></div>
-          <aside class="facts"><dl><dt>Stack</dt><dd>ROS 2, RViz, URDF, OpenMC, Python</dd></dl><div class="links"><a href="https://github.com/JoelVGeorge2003/RRT-Fuel-Pool" target="_blank" rel="noopener">Code on GitHub &rarr;</a></div></aside>
+          <aside class="facts"><dl><dt>Stack</dt><dd>ROS 2, RViz, Stonefish, URDF, OpenMC, Python</dd></dl><div class="links"><a href="https://github.com/JoelVGeorge2003/RRT-Fuel-Pool" target="_blank" rel="noopener">Code on GitHub &rarr;</a></div></aside>
         </div>
         <div class="solo" style="max-width:760px;margin-top:40px"><div class="videos"><a class="video" href="https://www.youtube.com/watch?v=JhfaKztYo_w" data-yt="JhfaKztYo_w" target="_blank" rel="noopener"><span class="video-frame"><img src="https://i.ytimg.com/vi/JhfaKztYo_w/hqdefault.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></span><span class="video-title">Dose-aware RRT* planner running in the fuel-pool digital twin</span></a></div></div>
-        <div class="gallery three"><figure class="fit"><img src="../assets/img/uuv-1.jpg" alt="RViz digital twin of the reactor pool, transfer canal and spent-fuel pool, filled with the dose field" loading="lazy"><figcaption>RViz digital twin of the reactor pool, transfer canal and spent-fuel pool, filled with the dose field</figcaption></figure><figure class="fit"><img src="../assets/img/uuv-3.jpg" alt="Side view of the planned path through the radiation field" loading="lazy"><figcaption>Side view of the planned path through the radiation field</figcaption></figure><figure class="fit"><img src="../assets/img/uuv-4.jpg" alt="RRT* search tree (red) and the planned UUV path (green)" loading="lazy"><figcaption>RRT* search tree (red) and the planned UUV path (green)</figcaption></figure></div>
+        <div class="gallery four square"><figure class="fit"><img src="../assets/img/uuv-stonefish.jpg" alt="Blue underwater vehicle floating at the surface in simulation" loading="lazy"><figcaption>The UUV model from the open-source Stonefish simulator</figcaption></figure><figure class="fit"><img src="../assets/img/uuv-1.jpg" alt="RViz digital twin of the reactor pool, transfer canal and spent-fuel pool, filled with the dose field" loading="lazy"><figcaption>Digital twin of the BWR reactor pool, transfer canal and spent-fuel pool, filled with the dose field</figcaption></figure><figure class="fit"><img src="../assets/img/uuv-3.jpg" alt="Side view of the planned path through the radiation field" loading="lazy"><figcaption>Side view of the planned path through the radiation field</figcaption></figure><figure class="fit"><img src="../assets/img/uuv-4.jpg" alt="RRT* search tree (red) and the planned UUV path (green)" loading="lazy"><figcaption>RRT* search tree (red) and the planned UUV path (green)</figcaption></figure></div>
       </div>
     </section>
     <section class="project" id="solar">
