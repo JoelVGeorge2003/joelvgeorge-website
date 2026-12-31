@@ -279,6 +279,8 @@ main > section:first-child { border-top: 0; }
 .video-title { display: block; margin-top: 12px; font: 700 18px/1.25 var(--display); letter-spacing: -.015em; }
 .video:hover .video-title { color: var(--hover); }
 .solo .videos { grid-template-columns: minmax(0, 1fr); }
+.videos.pair { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 40px; }
+@media (max-width: 760px) { .videos.pair { grid-template-columns: minmax(0, 1fr); } }
 
 /* Media coverage block */
 .media { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--rule); scroll-margin-top: 90px; }
