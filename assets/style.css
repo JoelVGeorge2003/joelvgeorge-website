@@ -372,6 +372,7 @@ main > section:first-child { border-top: 0; }
 
 .gallery.four { grid-template-columns: repeat(4, 1fr); margin-top: 14px; }
 .gallery.four img { aspect-ratio: 3/4; }
+.gallery.four.square img { aspect-ratio: 1; }
 @media (max-width: 860px) { .gallery.four { grid-template-columns: 1fr 1fr; } }
 
 /* leadership sneak peek */
