@@ -92,16 +92,15 @@
         <p class="label signal">Humanoid robotics &middot; Reinforcement learning</p>
         <div class="project-head"><h2>PPO training under injected delay</h2><span class="status">In progress</span></div>
         <div class="case">
-          <div class="prose"><p>Three separate tests of PPO training for a simulated walking humanoid, each with a different amount of delay injected during training. They are a starting point for further study.</p>
+          <div class="prose"><p>Three separate tests of PPO training for a walking humanoid simulated in MuJoCo, each with a different amount of delay injected during training. They are a starting point for further study.</p>
 <ul>
 <li><strong>Baseline.</strong> Trained with no delay.</li>
 <li><strong>0&ndash;60 ms.</strong> Trained with injected delay of up to 60 ms.</li>
 <li><strong>0&ndash;120 ms.</strong> Trained with injected delay of up to 120 ms.</li>
 </ul>
 <p>This project is in progress. More coming soon.</p></div>
-          <aside class="facts"><dl><dt>Algorithm</dt><dd>PPO (proximal policy optimization)</dd><dt>Training delay</dt><dd>None, 0&ndash;60 ms, 0&ndash;120 ms</dd><dt>Seeds</dt><dd>3 per test</dd><dt>Terrain</dt><dd>Flat ground, simulation</dd></dl></aside>
+          <aside class="facts"><dl><dt>Algorithm</dt><dd>PPO (proximal policy optimization)</dd><dt>Training delay</dt><dd>None, 0&ndash;60 ms, 0&ndash;120 ms</dd><dt>Seeds</dt><dd>3 per test</dd><dt>Simulator</dt><dd>MuJoCo</dd><dt>Terrain</dt><dd>Flat ground</dd></dl></aside>
         </div>
-        <figure class="clip"><div class="clip-scroll"><video controls muted loop playsinline preload="none" width="1296" height="320" poster="../assets/img/ppo-delay-compare.jpg" aria-label="Three humanoid policies side by side: baseline, trained with 0 to 60 ms delay, and trained with 0 to 120 ms delay"><source src="../assets/video/ppo-delay-compare.mp4" type="video/mp4"></video></div><figcaption>The three policies side by side (seed 0), given the same commands: stand, walk forward at 0.3, 0.6 and 1.0 m/s, turn, sidestep and walk backward. The overlay shows commanded and actual velocity.<span class="clip-hint"> Swipe sideways to see all three.</span></figcaption></figure>
         <figure class="clip clip-group"><video controls muted loop playsinline preload="none" width="1280" height="720" poster="../assets/img/ppo-delay-group.jpg" aria-label="Nine humanoids walking together, three seeds for each of the three policies"><source src="../assets/video/ppo-delay-group.mp4" type="video/mp4"></video><figcaption>All nine runs together, three seeds per test, played back with no added delay. Grey is the baseline, blue was trained with 0&ndash;60 ms and orange with 0&ndash;120 ms.</figcaption></figure>
       </div>
     </section>
