@@ -112,7 +112,7 @@
           <div class="prose"><p>A path planner for an underwater vehicle that inspects nuclear reactor and spent-fuel pools. The goal is to reach the inspection point while reducing the radiation dose the vehicle takes on the way.</p>
 <h3>The digital twin</h3>
 <p>The environment is a digital twin of a real boiling water reactor (BWR) reactor pool and spent-fuel pool. It is modelled as the pools are during fueling, with no shutters between them, so the vehicle can travel from one pool to the other through the open canal.</p>
-<figure class="inline-fig" style="max-width:520px"><img src="../assets/img/research-reactor-pool.jpg" alt="View through a blue-lit service pool and an open gate into a research reactor pool" loading="lazy"><figcaption>For reference: two real pools joined by an open gate, at the JRTR research reactor in Jordan. Photo: <a href="https://www.iaea.org/bulletin/safety-from-start-to-finish" target="_blank" rel="noopener">IAEA</a></figcaption></figure>
+<figure class="inline-fig" style="max-width:520px"><img src="../assets/img/research-reactor-pool.jpg" alt="View through a blue-lit service pool and an open gate into a research reactor pool" loading="lazy"><figcaption>A similar reactor model, shown for reference only: the JRTR research reactor in Jordan. Photo: <a href="https://www.iaea.org/bulletin/safety-from-start-to-finish" target="_blank" rel="noopener">IAEA</a></figcaption></figure>
 <h3>Why RRT*</h3>
 <p>I picked RRT* for the way it represents space. It samples the open water directly in 3D and grows a tree through it, so one planner covers both wide pools and the narrow canal between them. As the tree grows, it rewires itself towards shorter paths.</p>
 <h3>How it works</h3>
