@@ -531,9 +531,3 @@ main > section:first-child { border-top: 0; }
 .cm-team { grid-template-columns: minmax(0, 1.15fr) minmax(0, 2fr); }
 .cm-team-side { grid-template-rows: none; grid-template-columns: 1fr 1fr; }
 @media (max-width: 760px) { .cm-team { grid-template-columns: 1fr; } .cm-team-side { grid-template-columns: 1fr; } }
-
-/* Self-hosted simulation clips (PPO delay tests) */
-.clip { margin: 40px 0 0; }
-.clip video { display: block; width: 100%; height: auto; background: #000; }
-.clip figcaption { font-size: 13px; color: var(--muted); padding: 8px 2px 0; max-width: 900px; }
-.clip-group { max-width: 560px; }
